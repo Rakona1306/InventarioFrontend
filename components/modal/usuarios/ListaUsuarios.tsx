@@ -26,23 +26,27 @@ export default function ListaUsuarios({ usuarios, setUsuarios }: { usuarios: Lis
 
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-3 h-auto">
       {usuarios?.map((usuario: ListUserInterface) => (
         <div
-          className="w-full flex gap-5 xl:grid xl:grid-cols-12 text-black-700"
+          className="w-full min-h-12 bg-gray-200/70 hover:bg-gray-300 hover:font-bold transition-all duration-300 max-lg:flex max-lg:p-8 rounded-xl max-lg:mx-auto max-lg:bg-white-100/70 max-lg:shadow-lg max-lg:shadow-gray-400 max-lg:flex-col gap-5  lg:grid lg:grid-cols-12 text-black-main lg:text-black-700"
           key={usuario.id}
         >
-          <div className="w-full lg:col-span-2 flex items-center justify-center">
-            <p className="line-clamp-1 text-ellipsis text-center text-sm">{`${usuario.names} ${usuario.last_names
+          <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center">
+            <p className='lg:hidden font-bold'>Nombres Completos: </p>
+            <p className="line-clamp-1 text-ellipsis lg:text-center text-sm">{`${usuario.names} ${usuario.last_names
               }`}</p>
           </div>
-          <div className="w-full lg:col-span-2 flex items-center text-sm justify-center ">
-            <p className="line-clamp-1 text-ellipsis text-center">{usuario.tel}</p>
+          <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center ">
+            <p className='lg:hidden font-bold'>Celular: </p>
+            <p className="line-clamp-1 text-ellipsis truncate lg:text-center text-sm">{usuario.tel}</p>
           </div>
-          <div className="w-full lg:col-span-2 flex items-center text-sm justify-center ">
-            <p className="line-clamp-1 text-ellipsis text-center">{usuario.email}</p>
+          <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center ">
+            <p className='lg:hidden font-bold'>Email: </p>
+            <p className="line-clamp-1 text-ellipsis truncate lg:text-center text-sm">{usuario.email}</p>
           </div>
-          <div className="w-full lg:col-span-2 flex items-center text-sm justify-center ">
+          <div className="w-full lg:col-span-2 gap-3 flex max-lg:flex-col lg:items-center text-sm justify-center ">
+            <p className='lg:hidden font-bold'>Estado: </p>
             {usuario.estado?.nombre === "Activo" ? (
               <p className="block rounded-full w-[102px] bg-green-100 px-5 py-1  font-medium text-center text-green-500">
                 Activo
@@ -53,8 +57,9 @@ export default function ListaUsuarios({ usuarios, setUsuarios }: { usuarios: Lis
               </p>
             )}
           </div>
-          <div className="w-full lg:col-span-2 flex items-center text-sm justify-center ">
-            <p className="line-clamp-1 text-ellipsis text-center">{usuario.roles?.name}</p>
+          <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center ">
+            <p className='lg:hidden font-bold'>Rol: </p>
+            <p className="line-clamp-1 text-ellipsis truncate lg:text-center text-sm">{usuario.roles?.name}</p>
           </div>
           <EditAndDeleteButtons
             onView={() => handleViewUsuario(usuario)}

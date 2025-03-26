@@ -23,19 +23,23 @@ export default function ListCategorias({ categorias, setCategorias }: { categori
   }
 
   return (
-    <div className="w-full space-y-6 bg-white-main">
+    <div className="w-full space-y-3 bg-white-main">
       {categorias.map((categoria: CategoriaInterface) => (
-        <div className="w-full flex gap-5 xl:grid xl:grid-cols-12 text-black-700" key={categoria.id}>
-          <div className="w-full min-w-[100px] xl:col-span-2 flex justify-center  items-center text-sm">
+        <div className="w-full min-h-12 bg-gray-200/70 hover:bg-gray-300 hover:font-bold transition-all duration-300 max-lg:flex max-lg:p-8 rounded-xl max-lg:mx-auto max-lg:bg-white-100/70 max-lg:shadow-lg max-lg:shadow-gray-400 max-lg:flex-col gap-5  lg:grid lg:grid-cols-12 text-black-main lg:text-black-700" key={categoria.id}>
+          <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center">
+            <p className='lg:hidden font-bold'>Código: </p>
             <p>{categoria.id}</p>
           </div>
-          <div className="w-full min-w-[150px] xl:col-span-2 flex justify-center  items-center text-sm">
+          <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center">
+            <p className='lg:hidden font-bold'>Nombre: </p>
             <p>{categoria.nombre}</p>
           </div>
-          <div className="w-full min-w-[200px] xl:col-span-2 flex justify-center  items-center text-sm">
+          <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center">
+            <p className='lg:hidden font-bold'>Registrado en: </p>
             <p>{parseToLocalTime(new Date(categoria.created_at || 0))}</p>
           </div>
-          <div className="w-full min-w-[200px] xl:col-span-3 flex justify-center  items-center text-sm">
+          <div className="w-full lg:col-span-3 flex max-lg:flex-col lg:items-center text-sm justify-center">
+            <p className='lg:hidden font-bold'>Actualizado en: </p>
             <p>{parseToLocalTime(new Date(categoria.updated_at || 0))}</p>
           </div>
           <EditAndDeleteButtons

@@ -30,10 +30,10 @@ export default function InsumosPagina({ insumosData }: { insumosData: InsumosRes
 
   return (
     <>
-      <div className="w-full mt-10 flex items-center mb-6 justify-between">
+      <div className="w-full mt-14 lg:mt-10 flex max-lg:px-2 items-center mb-6 justify-between">
         <div className="w-fit flex items-center gap-6">
           <motion.h2
-            className="text-2xl font-medium"
+            className="text-2xl font-bold font-logosperu"
             initial={{ opacity: 0, x: -60 }}
             animate={{ opacity: 1, x: 0 }}
           >
@@ -45,12 +45,12 @@ export default function InsumosPagina({ insumosData }: { insumosData: InsumosRes
       <div className="w-full bg-white-main p-5 overflow-x-auto">
         <HeadTablePC
           titlesTable={ItemsInsumosTable}
-          className="mb-6 flex gap-5 xl:grid-cols-12 text-gray-400 border-b pb-5"
+          className="mb-6 flex gap-5 xl:grid-cols-12 text-gray-400 border-b pb-5 max-lg:hidden"
         />
         <div className='w-full min-h-[45dvh] bg-white-main'>
           <ListInsumos insumos={insumos} setInsumos={setInsumos} />
         </div>
-        <div className="w-full flex justify-center pt-5">
+        <div className="w-full flex justify-center py-5">
           <Stack spacing={2}>
             <Pagination count={insumosData?.totalPages} page={insumosData.currentPage} onChange={nextPage} />
           </Stack>

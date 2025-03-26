@@ -6,6 +6,7 @@ import { Me } from "@/interfaces/MyInfoInterface";
 import { ReactNode } from "react";
 import { redirect } from "next/navigation"
 import { getServerSideProps } from "@/logic/getServerSideProps";
+import Footer from "../../components/estructura/Footer";
 
 export default async function AdminLayout({
   children,
@@ -22,6 +23,7 @@ export default async function AdminLayout({
           <SectionsRender me={me} />
           <div className="w-full flex-1 p-8 overflow-y-auto bg-gray-100">
             {children}
+            <Footer />
           </div>
         </section>
         <ModalRender />

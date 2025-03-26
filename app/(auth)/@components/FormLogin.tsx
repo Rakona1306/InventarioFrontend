@@ -55,8 +55,8 @@ export const FormLogin = ({router}: {router: AppRouterInstance}) => {
     isSubmitting,
   } = useFormik({
     initialValues: {
-      email: "",
-      password: "",
+      email: "prueba@administrador.com",
+      password: "12345678",
     },
     validationSchema: SchemaLogin,
     onSubmit: ingresarLogin,

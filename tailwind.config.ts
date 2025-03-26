@@ -12,7 +12,13 @@ export default {
       borderRadius: {
         main: "0.8rem",
       },
+      fontFamily: {
+        logosperu: ['"All_Round_Gothic", sans-serif']
+      },
       colors: {
+        menu: "#1D1616",
+        // menu: "#ECDCBF",
+        rojo_section: "#BF3131",
         white: {
           main: "#ffffff",
           "100": "#efefef",

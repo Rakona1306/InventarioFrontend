@@ -18,14 +18,14 @@ export const HeadTablePC = ({
     >
       {titlesTable.map((title: TableTitle) => (
         <div
-          className={`${title.className} w-full text-center`}
+          className={`${title.className} w-full text-center font-logosperu font-bold`}
           key={`titleTable-${title.nombre}`}
         >
           {title.nombre}
         </div>
       ))}
 
-      {nededActions && <div className="lg:col-span-2 text-center min-w-[150px]">Acciones</div>}
+      {nededActions && <div className="lg:col-span-2 text-center min-w-[150px] font-logosperu font-bold">Acciones</div>}
     </div>
   );
 };

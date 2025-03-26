@@ -31,10 +31,10 @@ export default function ComprasMovPagina({ comprasData }: { comprasData: Compras
 
   return (
     <>
-      <div className="w-full mt-10 flex items-center mb-6 justify-between">
+      <div className="w-full mt-14 lg:mt-10 flex max-lg:px-2 items-center mb-6 justify-between">
         <div className="w-fit flex items-center gap-6">
           <motion.h2
-            className="text-2xl font-medium"
+            className="text-2xl font-bold font-logosperu"
             initial={{ opacity: 0, x: -60 }}
             animate={{ opacity: 1, x: 0 }}
           >
@@ -59,13 +59,13 @@ export default function ComprasMovPagina({ comprasData }: { comprasData: Compras
       <div className="w-full bg-white-main p-5 overflow-x-auto">
         <HeadTablePC
           titlesTable={ItemsRolesTable}
-          className="mb-6 gap-5 xl:grid-cols-12 flex text-gray-400 border-b pb-5"
+          className="mb-6 flex gap-5 xl:grid-cols-12 text-gray-400 border-b pb-5 max-lg:hidden"
           nededActions={false}
         />
         <div className='w-full min-h-[45dvh] bg-white-main'>
           <ListaComprasMov compras={comprasData?.compras} />
         </div>
-        <div className='w-full flex justify-center pt-5'>
+        <div className='w-full flex justify-center py-5'>
           <Stack spacing={2}>
             <Pagination count={comprasData?.totalPages} page={comprasData.currentPage} onChange={nextPage} />
           </Stack>

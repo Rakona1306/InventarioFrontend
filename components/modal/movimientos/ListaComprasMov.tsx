@@ -5,36 +5,43 @@ import { CompraInterface } from '@/interfaces/CompraInterface';
 
 export default function ListaComprasMov({ compras }: { compras: CompraInterface[] }) {
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-3">
       {compras?.map((compra: CompraInterface) => (
         <div
-          className="w-full flex gap-5 xl:grid xl:grid-cols-12 text-black-700"
+          className="w-full min-h-12 bg-gray-200/70 hover:bg-gray-300 hover:font-bold transition-all duration-300 max-lg:flex max-lg:p-8 rounded-xl max-lg:mx-auto max-lg:bg-white-100/70 max-lg:shadow-lg max-lg:shadow-gray-400 max-lg:flex-col gap-5  lg:grid lg:grid-cols-12 text-black-main lg:text-black-700"
           key={compra.id}
         >
-          <div className="w-full flex min-w-[150px] xl:col-span-2 justify-center  items-center">
-            <p className="line-clamp-1">{compra.id}</p>
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
+            <p className='lg:hidden font-bold'>Código: </p>
+            <p className="line-clamp-1 truncate">{compra.id}</p>
           </div>
-          <div className="w-full min-w-[150px] lg:col-span-2 flex justify-center  items-center text-sm">
-            <p>{compra.producto?.nombre || ''}</p>
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
+            <p className='lg:hidden font-bold'>Producto: </p>
+            <p className="line-clamp-1 truncate">{compra.producto?.nombre || ''}</p>
           </div>
-          <div className="w-full flex items-center text-sm justify-center min-w-[150px] lg:col-span-1">
-            <p>{'S/. ' + compra.producto?.precio || ''}</p>
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-1">
+            <p className='lg:hidden font-bold'>Precio: </p>
+            <p className="line-clamp-1 truncate">{'S/. ' + compra.producto?.precio || ''}</p>
           </div>
-          <div className="w-full min-w-[150px] lg:col-span-2 flex items-center text-sm justify-center ">
-            <p>{compra.cantidad || '-'}</p>
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
+            <p className='lg:hidden font-bold'>Cantidad: </p>
+            <p className="line-clamp-1 truncate">{compra.cantidad || '-'}</p>
           </div>
-          <div className="w-full min-w-[150px] lg:col-span-1 flex items-center text-sm justify-center ">
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-1">
+            <p className='lg:hidden font-bold'>Total: </p>
             <p>{'S/. ' + compra.total || '-'}</p>
           </div>
-          <div className="w-full min-w-[150px] lg:col-span-2 flex items-center text-sm justify-center ">
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
+            <p className='lg:hidden font-bold'>Comprobante: </p>
             {
               compra.comprobante
                 ? <Link target='_blank' href={`${compra.comprobante}`} className='text-blue-500'>Ver Comprobante</Link>
                 : <p>-</p>
             }
           </div>
-          <div className="w-full min-w-[150px] lg:col-span-2 flex items-center text-sm justify-center ">
-            <p>{parseToLocalTime(compra.created_at)}</p>
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
+            <p className='lg:hidden font-bold'>Fecha de Registro: </p>
+            <p className="line-clamp-1 truncate">{parseToLocalTime(compra.created_at)}</p>
           </div>
           {/*<EditAndDeleteButtons
             onEdit={() => handleEditarInsumo(compra)}

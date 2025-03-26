@@ -10,6 +10,11 @@ body::-webkit-scrollbar{
   width: 8px;
 }
 
+@font-face {
+  font-family: 'All_Round_Gothic';
+  src: url('/assets/fonts/All_Round_Gothic/Demo_Fonts/FontsFree-Net-All-Round-Gothic-Medium.ttf') format('truetype');
+}
+
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
