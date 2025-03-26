@@ -1,5 +1,6 @@
 import { config } from "@/config/config"
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 export async function getServerSideProps(url: string) {
   const cookieStore = await cookies(); 
@@ -13,10 +14,12 @@ export async function getServerSideProps(url: string) {
       },
     });
     
-    if (!res.ok) {
+    if (res.status === 401) {
       console.log("Algo pasó")
-      window.location.href = '/login'
-      return;
+      redirect('/login')
+    }
+    if (res.status !== 200) {
+      console.log("Algo pasó")
     }
     
     console.log("aqui renderizo")
@@ -24,7 +27,8 @@ export async function getServerSideProps(url: string) {
     console.log("DATA: ", data);
     return data;
   } catch (error) {
-    window.location.href = '/login'
+    console.log("Error al obtener los roles");
     console.log(error);
+    redirect('/login')
   }
 }
