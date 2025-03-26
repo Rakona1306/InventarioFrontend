@@ -111,7 +111,7 @@ export const AgregarUsuarios = () => {
 
   const getRoles = async () => {
     try {
-      const response = await apiAuth.get(`/roles`)
+      const response = await apiAuth.get(`/getRoles`)
 
       if (response.status === 401) {
         window.location.href = '/login'

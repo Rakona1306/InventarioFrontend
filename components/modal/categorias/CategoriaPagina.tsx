@@ -12,10 +12,10 @@ import { useState } from "react";
 import { TableTitle } from "@/interfaces/TableTitle";
 
 const ItemsTipoInsumoTable: TableTitle[] = [
-  { nombre: "ID Categoría", className: "min-w-[100px] xl:col-span-2" },
-  { nombre: "Nombre", className: "min-w-[150px] xl:col-span-2" },
-  { nombre: "Fecha de Creación", className: "min-w-[200px] xl:col-span-2" },
-  { nombre: "Fecha de Actualización", className: "min-w-[200px] xl:col-span-3" },
+  { nombre: "ID", className: "lg:col-span-1" },
+  { nombre: "Nombre", className: "lg:col-span-3" },
+  { nombre: "Fecha de Creación", className: "lg:col-span-3" },
+  { nombre: "Fecha de Actualización", className: "lg:col-span-3" },
 ];
 
 export function CategoriaPagina ({ categoriasData }: { categoriasData: CategoriasResponse }) {

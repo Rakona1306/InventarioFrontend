@@ -27,9 +27,9 @@ export default function ListaUsuarios({ usuarios, setUsuarios }: { usuarios: Lis
 
   return (
     <div className="w-full space-y-3 h-auto">
-      {usuarios?.map((usuario: ListUserInterface) => (
+      {usuarios?.map((usuario: ListUserInterface, index: number) => (
         <div
-          className="w-full min-h-12 bg-gray-200/70 hover:bg-gray-300 hover:font-bold transition-all duration-300 max-lg:flex max-lg:p-8 rounded-xl max-lg:mx-auto max-lg:bg-white-100/70 max-lg:shadow-lg max-lg:shadow-gray-400 max-lg:flex-col gap-5  lg:grid lg:grid-cols-12 text-black-main lg:text-black-700"
+        className={`w-full min-h-12 ${index % 2 === 0 ? 'bg-gray-200' : '' } hover:bg-gray-300 hover:font-bold transition-all duration-300 max-lg:flex max-lg:p-8 rounded-xl max-lg:mx-auto max-lg:bg-white-100/70 max-lg:shadow-lg max-lg:shadow-gray-400 max-lg:flex-col gap-5  lg:grid lg:grid-cols-12 text-black-main lg:text-black-700`}
           key={usuario.id}
         >
           <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center">

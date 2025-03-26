@@ -7,26 +7,26 @@ import { parseToLocalTime } from '../../../logic/parseToLocalTime'
 export default function ListaSalidas({ salidas }: { salidas: SalidaInterface[] }) {
   return (
     <div className="w-full space-y-3">
-      {salidas?.map((salida: SalidaInterface) => (
+      {salidas?.map((salida: SalidaInterface, index: number) => (
         <div
-          className="w-full min-h-12 bg-gray-200/70 hover:bg-gray-300 hover:font-bold transition-all duration-300 max-lg:flex max-lg:p-8 rounded-xl max-lg:mx-auto max-lg:bg-white-100/70 max-lg:shadow-lg max-lg:shadow-gray-400 max-lg:flex-col gap-5  lg:grid lg:grid-cols-12 text-black-main lg:text-black-700"
+        className={`w-full min-h-12 ${index % 2 === 0 ? 'bg-gray-200' : '' } hover:bg-gray-300 hover:font-bold transition-all duration-300 max-lg:flex max-lg:p-8 rounded-xl max-lg:mx-auto max-lg:bg-white-100/70 max-lg:shadow-lg max-lg:shadow-gray-400 max-lg:flex-col gap-5  lg:grid lg:grid-cols-12 text-black-main lg:text-black-700`}
           key={salida.id}
         >
           <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
             <p className='lg:hidden font-bold'>Código: </p>
-            <p className="line-clamp-1 truncate">{salida.id}</p>
+            <p className="line-clamp-1 truncate lg:text-center">{salida.id}</p>
           </div>
           <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
             <p className='lg:hidden font-bold'>Nombre del Producto: </p>
-            <p className="line-clamp-1 truncate">{salida.producto?.nombre || ''}</p>
+            <p className="line-clamp-1 truncate lg:text-center">{salida.producto?.nombre || ''}</p>
           </div>
           <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
             <p className='lg:hidden font-bold'>Cantidad: </p>
-            <p className="line-clamp-1 truncate">{salida.cantidad}</p>
+            <p className="line-clamp-1 truncate lg:text-center">{salida.cantidad}</p>
           </div>
           <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-3">
             <p className='lg:hidden font-bold'>Fecha de Registro: </p>
-            <p className="line-clamp-1 truncate">{parseToLocalTime(salida.created_at)}</p>
+            <p className="line-clamp-1 truncate lg:text-center">{parseToLocalTime(salida.created_at)}</p>
           </div>
         </div>
       ))}

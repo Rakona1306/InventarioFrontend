@@ -10,10 +10,13 @@ import { AxiosError } from "axios";
 import { ProveedorInterface } from "@/interfaces/ProveedorInterface";
 import { CategoriaInterface } from "@/interfaces/CategoriaInterface";
 import { useAdmin } from "../../../context/AdminContext";
+import Errores from "../../form/Errores";
+import { InsumoErrores } from "@/interfaces/ErroresResponse";
 
 export const AgregarInsumo = () => {
   const [proveedores, setProveedores] = useState<ProveedorInterface[]>([])
   const [categorias, setCategorias] = useState<CategoriaInterface[]>([])
+  const [errores, setErrores] = useState<InsumoErrores | null>(null)
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const { closeModal } = useAdmin()
@@ -48,6 +51,7 @@ export const AgregarInsumo = () => {
       newInsumo.append("precio", values.precio.toString());
       newInsumo.append("id_categoria", values.id_categoria.toString());
       newInsumo.append("id_proveedor", values.id_proveedor.toString());
+
       console.log(values.comprobante)
       if (values.comprobante) {
         newInsumo.append('comprobante', values.comprobante as File); // Solo agregamos si imagen no es null
@@ -83,6 +87,7 @@ export const AgregarInsumo = () => {
           if (error.status === 401) {
             router.push('/login')
           }
+          setErrores(error.response?.data)
         }
         throw error;
       } finally {
@@ -167,7 +172,7 @@ export const AgregarInsumo = () => {
           onBlur={handleBlur}
           onChange={handleChange}
         />
-        <Errors errors={errors.nombre} touched={touched.nombre} />
+        <Errores errores={errores?.nombre} />
       </div>
       <div className="w-full flex flex-col lg:flex-row gap-4 ">
         <div className="w-full lg:w-1/2">
@@ -189,7 +194,7 @@ export const AgregarInsumo = () => {
               </option>
             ))}
           </select>
-          <Errors errors={errors.id_proveedor} touched={touched.id_proveedor} />
+          <Errores errores={errores?.id_proveedor} />
         </div>
         <div className="w-full lg:w-1/2 flex flex-col lg:flex-row gap-4">
           <div className="w-full lg:w-1/2">
@@ -204,7 +209,7 @@ export const AgregarInsumo = () => {
               onBlur={handleBlur}
               onChange={handleChange}
             />
-            <Errors errors={errors.precio} touched={touched.precio} />
+            <Errores errores={errores?.precio} />
           </div>
           <div className="w-full lg:w-1/2">
             <InputForm
@@ -217,7 +222,7 @@ export const AgregarInsumo = () => {
               onBlur={handleBlur}
               onChange={handleChange}
             />
-            <Errors errors={errors.cantidad} touched={touched.cantidad} />
+            <Errores errores={errores?.cantidad} />
           </div>
         </div>
       </div>
@@ -241,7 +246,7 @@ export const AgregarInsumo = () => {
               </option>
             ))}
           </select>
-          <Errors errors={errors.id_categoria} touched={touched.id_categoria} />
+          <Errores errores={errores?.id_categoria} />
         </div>
         <div className="w-full lg:w-1/3">
           <InputForm
@@ -254,6 +259,7 @@ export const AgregarInsumo = () => {
             onBlur={handleBlur}
             onChange={handleChange}
           />
+          <Errores errores={errores?.fecha_creacion} />
         </div>
         <div className="w-full lg:w-1/3">
           <InputForm
@@ -266,6 +272,7 @@ export const AgregarInsumo = () => {
             onBlur={handleBlur}
             onChange={handleChange}
           />
+          <Errores errores={errores?.fecha_vencimiento} />
         </div>
       </div>
       <div className="w-full">
@@ -281,6 +288,7 @@ export const AgregarInsumo = () => {
           }}
           className="mt-1 block w-full px-4 py-2 border-2 rounded-main shadow-sm focus:outline-none focus:border-secundario-300 "
         />
+        <Errores errores={errores?.comprobante} />
       </div>
       <div className="w-full flex flex-col lg:flex-row gap-4">
         <div className="w-full">
@@ -299,7 +307,7 @@ export const AgregarInsumo = () => {
             onBlur={handleBlur}
             onChange={handleChange}
           ></textarea>
-          <Errors errors={errors.descripcion} touched={touched.descripcion} />
+          <Errores errores={errores?.descripcion} />
         </div>
       </div>
 

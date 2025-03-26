@@ -60,7 +60,7 @@ export default function EditarCategoria({ categoria, setCategorias }: { categori
         <div className="w-full">
           <InputForm
             id="nombres"
-            label="Nombre del Rol"
+            label="Nombre de la categoría:"
             name="name"
             placeholder="Escribe el nuevo nombre del categoria"
             type="text"
