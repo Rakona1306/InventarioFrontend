@@ -17,7 +17,7 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
 
   const getRoles = async () => {
     try {
-      const response = await apiAuth.get(`/roles`)
+      const response = await apiAuth.get(`/getRoles`)
 
       if (response.status === 401) {
         window.location.href = '/login'

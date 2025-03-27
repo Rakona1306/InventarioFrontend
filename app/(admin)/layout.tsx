@@ -20,7 +20,7 @@ export default async function AdminLayout({
         <Header me={me} />
         <section className="w-full relative flex justify-between h-[calc(100dvh-80px)]">
           <SectionsRender me={me} />
-          <div className="w-full flex-1 p-8 overflow-y-auto bg-gray-100">
+          <div className="w-full flex-1 lg:p-8 overflow-y-auto bg-gray-100">
             {children}
           </div>
         </section>

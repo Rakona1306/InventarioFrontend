@@ -46,9 +46,10 @@ export default function EliminarUsuario(props: EliminarUsuarioProps) {
         if (error.status === 401) {
           router.push('/login')
         }
+        toast.error(error.response?.data.message || 'Hubo un error eliminando el usuario')
       }
       console.log(error)
-      toast.error('Hubo un error eliminando el usuario')
+      
       throw new Error('Error al eliminar el usuario')
     } finally {
       setLoading(false)

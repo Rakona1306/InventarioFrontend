@@ -28,7 +28,7 @@ export default function UsuariosPagina({ usuariosData }: { usuariosData: UsersRe
 
   return (
     <>
-      <div className="w-full mt-10 flex items-center mb-6 justify-between">
+      <div className="w-full mt-14 lg:mt-10 flex max-lg:px-2 items-center mb-6 justify-between">
         <div className="w-fit flex items-center gap-6">
           <motion.h2
             className="text-2xl font-medium"
@@ -43,13 +43,13 @@ export default function UsuariosPagina({ usuariosData }: { usuariosData: UsersRe
       <div className="w-full bg-white-main p-5 overflow-x-auto">
         <HeadTablePC
           titlesTable={ItemsUsuariosTable}
-          className="mb-6 flex gap-5 xl:grid-cols-12 text-gray-400 border-b pb-5"
+          className="mb-6 flex gap-5 xl:grid-cols-12 text-gray-400 border-b pb-5 max-lg:hidden"
         />
         <div className='w-full min-h-[45dvh] bg-white-main'>
           <ListaUsuarios usuarios={usuarios} setUsuarios={setUsuarios} />
         </div>
       </div>
-      <div className='w-full flex justify-center pt-5'>
+      <div className='w-full flex justify-center py-5'>
         <Stack spacing={2}>
           <Pagination count={usuariosData.totalPages} page={usuariosData.currentPage} onChange={nextPage} />
         </Stack>

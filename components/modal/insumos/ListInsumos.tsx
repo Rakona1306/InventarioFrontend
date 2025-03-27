@@ -8,7 +8,7 @@ import EliminarInsumo from "./EliminarInsumo";
 import { VerInsumo } from "./VerInsumo";
 import { useAdmin } from "../../../context/AdminContext";
 
-export default function ListInsumos ({ insumos, setInsumos }: { insumos: Insumo[], setInsumos: React.Dispatch<React.SetStateAction<Insumo[]>> }) {
+export default function ListInsumos({ insumos, setInsumos }: { insumos: Insumo[], setInsumos: React.Dispatch<React.SetStateAction<Insumo[]>> }) {
   const { setModalContent, openModal } = useAdmin();
   const handleEditarInsumo = (insumo: Insumo) => {
     setModalContent(<EditarInsumo insumo={insumo} setInsumos={setInsumos} />);
@@ -26,26 +26,32 @@ export default function ListInsumos ({ insumos, setInsumos }: { insumos: Insumo[
     <div className="w-full space-y-6">
       {insumos?.map((insumo: Insumo) => (
         <div
-          className="w-full flex gap-5 col-span-1 xl:grid xl:grid-cols-12 text-black-700"
+          className="w-full max-lg:flex max-lg:p-8 rounded-xl max-lg:mx-auto max-lg:bg-white-100/70 max-lg:shadow-lg max-lg:shadow-gray-400 max-lg:flex-col gap-5  lg:grid lg:grid-cols-12 text-black-main lg:text-black-700"
           key={insumo.id}
         >
-          <div className="w-full flex justify-center  items-center lg:col-span-1">
-            <p className="line-clamp-1">{insumo.id}</p>
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-1">
+            <p className='lg:hidden font-bold'>Código: </p>
+            <p className="line-clamp-1 truncate lg:text-center">{insumo.id}</p>
           </div>
-          <div className="w-full line-clamp-1 lg:col-span-2 flex justify-center  items-center text-sm">
-            <p className="line-clamp-1 text-ellipsis text-center">{insumo.nombre || ''}</p>
+          <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center">
+          <p className='lg:hidden font-bold'>Nombres: </p>
+            <p className="line-clamp-1 text-ellipsis truncate lg:text-center">{insumo.nombre || ''}</p>
           </div>
-          <div className="w-full flex items-center text-sm justify-center lg:col-span-1">
-            <p className="line-clamp-1 text-ellipsis text-center">{insumo.cantidad || ''}</p>
+          <div className="w-full lg:col-span-1 flex max-lg:flex-col lg:items-center text-sm justify-center ">
+            <p className='lg:hidden font-bold'>Cantidad: </p>
+            <p className="line-clamp-1 text-ellipsis lg:text-center truncate">{insumo.cantidad || ''}</p>
           </div>
-          <div className="w-full flex items-center text-sm justify-center lg:col-span-2">
-            <p className="line-clamp-1 text-ellipsis text-center">{insumo.proveedor?.name || ''}</p>
+          <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center ">
+            <p className='lg:hidden font-bold'>Proveedor: </p>
+            <p className="line-clamp-1 text-ellipsis lg:text-center truncate">{insumo.proveedor?.name || ''}</p>
           </div>
-          <div className="w-full lg:col-span-2 flex items-center text-sm justify-center ">
-            <p className="line-clamp-1 text-ellipsis text-center">{insumo.categorias?.nombre}</p>
+          <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center ">
+            <p className='lg:hidden font-bold'>Categoría: </p>
+            <p className="line-clamp-1 text-ellipsis lg:text-center truncate">{insumo.categorias?.nombre}</p>
           </div>
-          <div className="w-full lg:col-span-2 flex items-center text-sm justify-center ">
-            <p className="line-clamp-1 text-ellipsis text-center">{parseToLocalTime(insumo.created_at)}</p>
+          <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center ">
+            <p className='lg:hidden font-bold'>Fecha de Registro: </p>
+            <p className="line-clamp-1 text-ellipsis lg:text-center truncate">{parseToLocalTime(insumo.created_at)}</p>
           </div>
           <EditAndDeleteButtons
             onView={() => handleVerInsumo(insumo)}

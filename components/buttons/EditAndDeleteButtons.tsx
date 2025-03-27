@@ -11,16 +11,19 @@ export const EditAndDeleteButtons = ({
   onDelete: () => void;
 }) => {
   return (
-    <div className="xl:col-span-2 flex flex-wrap items-center text-sm gap-3 justify-center min-w-[150px]">
-      <button title="ver" type="button" className="text-blue-500" onClick={onView}>
-        <FaEye size={20}/>
-      </button>
-      <button title="edit" type="button" className="text-green-500" onClick={onEdit}>
-        <FaPencil size={20}/>
-      </button>
-      <button title="delete" type="button" className="text-red-500" onClick={onDelete}>
-        <FaTrashCan size={20}/>
-      </button>
+    <div className="lg:col-span-2 flex flex-wrap max-lg:flex-col lg:items-center text-sm gap-3 justify-center min-w-[150px]">
+      <p className='lg:hidden font-bold'>Acciones: </p>
+      <div className="flex gap-8 lg:gap-3">
+        <button title="ver" type="button" className="text-blue-500" onClick={onView}>
+          <FaEye size={23} />
+        </button>
+        <button title="edit" type="button" className="text-green-500" onClick={onEdit}>
+          <FaPencil size={23} />
+        </button>
+        <button title="delete" type="button" className="text-red-500" onClick={onDelete}>
+          <FaTrashCan size={23} />
+        </button>
+      </div>
     </div>
   );
 };

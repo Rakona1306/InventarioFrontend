@@ -32,7 +32,7 @@ export default function EliminarInsumo({ id }: { id: number }) {
       if (response.status === 200) {
         toast.success(response.data.message)
         closeModal()
-        router.refresh()
+        window.location.reload()
       }
     } catch (error) {
       console.error(error);

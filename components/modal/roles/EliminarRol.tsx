@@ -43,8 +43,8 @@ export default function EliminarRol(props: EliminarProps) {
         if (error.status === 401) {
           router.push('/login')
         }
+        toast.error(error.response?.data.message || 'Hubo un error eliminando el rol')
       }
-      toast.error('Hubo un error eliminando el rol')
       console.log(error)
       throw new Error('Error al eliminar el rol');
     } finally {

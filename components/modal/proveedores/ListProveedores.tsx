@@ -26,21 +26,30 @@ export default function ListProveedores({ proveedores, setProveedores }: { prove
   return (
     <div className="w-full space-y-6">
       {proveedores?.map((proveedor: ProveedorInterface) => (
-        <div className="w-full flex gap-5 xl:grid xl:grid-cols-12 text-black-700" key={proveedor.id}>
-          <div className="w-full min-w-[100px] xl:col-span-2 flex justify-center  items-center text-sm cell">
-            <p>{proveedor.id}</p>
+        <div
+          className="w-full max-lg:flex max-lg:p-8 rounded-xl max-lg:mx-auto max-lg:bg-white-100/70 max-lg:shadow-lg max-lg:shadow-gray-400 max-lg:flex-col gap-5  lg:grid lg:grid-cols-12 text-black-main lg:text-black-700"
+          key={proveedor.id}
+        >
+
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
+            <p className='lg:hidden font-bold'>Código: </p>
+            <p className="line-clamp-1 truncate">{proveedor.id}</p>
           </div>
-          <div className="w-full min-w-[150px] xl:col-span-2 flex items-center text-sm justify-center cell">
-            <p>{proveedor.name}</p>
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
+            <p className='lg:hidden font-bold'>Nombre: </p>
+            <p className="line-clamp-1 truncate">{proveedor.name}</p>
           </div>
-          <div className="w-full min-w-[150px] xl:col-span-2 flex items-center text-sm justify-center cell">
-            <p>{proveedor.phone}</p>
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
+            <p className='lg:hidden font-bold'>Teléfono: </p>
+            <p className="line-clamp-1 truncate">{proveedor.phone}</p>
           </div>
-          <div className="w-full min-w-[150px] xl:col-span-2 flex items-center text-sm justify-center cell">
-            <p>{proveedor.email}</p>
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
+            <p className='lg:hidden font-bold'>Email: </p>
+            <p className="line-clamp-1 truncate">{proveedor.email}</p>
           </div>
-          <div className="w-full min-w-[150px] xl:col-span-2 flex items-center text-sm justify-center cell">
-            <p>{proveedor.address}</p>
+          <div className="w-full flex max-lg:flex-col lg:items-center text-sm justify-center lg:col-span-2">
+            <p className='lg:hidden font-bold'>Ubicación: </p>
+            <p className="line-clamp-1 truncate">{proveedor.address}</p>
           </div>
           <EditAndDeleteButtons
             onView={() => handleVerRol(proveedor)}
