@@ -26,3 +26,11 @@ export interface ProveedoresPaginate {
 export interface ProveedoresPaginateActions {
   setProveedoresPaginate: (currentPage: number) => void;
 }
+
+export interface ProveedorErrorInterface {
+  nombre: string[]
+  celular: string[]
+  email: string[]
+  ruc: string[]
+  direccion: string[]
+}

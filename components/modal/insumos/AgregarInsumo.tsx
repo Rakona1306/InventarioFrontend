@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { InputForm } from "../../form/InputForm";
 import { useFormik } from "formik";
-import { Errors } from "../../form/Errors";
 import { apiAuth } from "../../../fonts/helper/global";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";

@@ -1,17 +1,19 @@
 import { useFormik } from "formik"
 import { InputForm } from "../../form/InputForm"
-import { Errors } from "../../form/Errors"
-import { PostCompraSchema } from "@/schemas/CompraSchema"
 import { formatearFechaParaInputDate } from "../../../logic/parseDateToInput"
 import { useEffect, useState } from "react"
 import { apiAuth } from "../../../fonts/helper/global"
 import { Insumo } from "@/interfaces/InsumosInterface"
 import { toast } from "sonner"
+import { CompraErrorInterface } from "@/interfaces/CompraInterface"
+import { AxiosError } from "axios"
+import Errores from "../../form/Errores"
 
 
 export const AgregarCompra = () => {
   const [loading, setLoading] = useState(false)
   const [productos, setProductos] = useState<Insumo[]>([])
+  const [errores, setErorres] = useState<CompraErrorInterface | null>(null)
   const [productoSeleccionado, setProductoSeleccionado] = useState<number>(0)
 
   const handleChangeSelect = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -32,17 +34,14 @@ export const AgregarCompra = () => {
     handleChange,
     handleBlur,
     setFieldValue,
-    errors,
-    touched,
     values,
   } = useFormik({
     initialValues: {
       cantidad: '',
-      fecha_creacion: formatearFechaParaInputDate(new Date().toISOString()),
-      fecha_vencimiento: formatearFechaParaInputDate(new Date().toISOString()),
+      fecha_creacion: '',
+      fecha_vencimiento: '',
       comprobante: null
     },
-    validationSchema: PostCompraSchema,
     onSubmit: async (values) => {
       if (loading) return
       setLoading(true)
@@ -72,6 +71,13 @@ export const AgregarCompra = () => {
           window.location.reload()
         }
       } catch (error) {
+        if (error instanceof AxiosError) {
+          if (error.status === 401) {
+            window.location.href = '/login'
+          }
+
+          setErorres(error.response?.data)
+        }
         toast.error('Hubo un error añadiendo la compra')
         console.log(error)
         throw new Error('Error al crear la compra')
@@ -109,6 +115,7 @@ export const AgregarCompra = () => {
                 ))
               }
             </select>
+            <Errores errores={errores?.id_producto} />
           </div>
           <div className="w-full lg:w-1/2">
             <InputForm
@@ -121,7 +128,7 @@ export const AgregarCompra = () => {
               onBlur={handleBlur}
               onChange={handleChange}
             />
-            <Errors errors={errors.cantidad} touched={touched.cantidad} />
+            <Errores errores={errores?.cantidad} />
           </div>
         </section>
         <section className="w-full flex flex-col lg:flex-row gap-4">
@@ -136,6 +143,7 @@ export const AgregarCompra = () => {
               onBlur={handleBlur}
               onChange={handleChange}
             />
+            <Errores errores={errores?.fecha_creacion} />
           </div>
           <div className="w-full lg:w-1/2">
             <InputForm
@@ -148,6 +156,7 @@ export const AgregarCompra = () => {
               onBlur={handleBlur}
               onChange={handleChange}
             />
+            <Errores errores={errores?.fecha_vencimiento} />
           </div>
         </section>
         <section>
@@ -164,6 +173,7 @@ export const AgregarCompra = () => {
               }}
               className="mt-1 block w-full px-4 py-2 border-2 rounded-main shadow-sm focus:outline-none focus:border-secundario-300 "
             />
+            <Errores errores={errores?.comporbante} />
           </div>
         </section>
       </div>

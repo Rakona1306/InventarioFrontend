@@ -13,7 +13,7 @@ export async function getServerSideProps(url: string) {
       },
       credentials: "include"
     });
-    
+    console.log(`${config.apiUrl}/${url}`)
     if (res.status === 401) {
       console.log("Algo pasó")
       throw new Error('error')

@@ -1,14 +1,14 @@
 "use client";
 import { useFormik } from "formik";
 import React, { useEffect, useState } from "react";
-import { Errors } from "../../form/Errors";
 import { InputForm } from "../../form/InputForm";
-import { PaginasInterface } from "@/interfaces/PaginasInterface";
+import { PaginasErrorInterface, PaginasInterface } from "@/interfaces/PaginasInterface";
 import { toTitleCase } from "../../../logic/parseToTitle";
 import { AxiosError } from "axios";
 import { apiAuth } from "../../../fonts/helper/global";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import Errores from "../../form/Errores";
 
 export default function AgregarRol() {
   
@@ -17,6 +17,7 @@ export default function AgregarRol() {
   // logica para guardar los permisos
   const [selectedValues, setSelectedValues] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
+  const [errores, setErrores] = useState<PaginasErrorInterface | null>(null);
   const router = useRouter()
 
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -45,7 +46,7 @@ export default function AgregarRol() {
       if (loading) return
       setLoading(true)
       const newRol = {
-        name: values.nombre,
+        nombres: values.nombre,
         paginas: selectedValues
       }
       try {
@@ -71,6 +72,7 @@ export default function AgregarRol() {
           if (error.status === 401) {
             router.push('/login')
           }
+          setErrores(error.response?.data)
         }
         toast.error('Hubo un error creando el rol')
         console.log(error);
@@ -113,10 +115,11 @@ export default function AgregarRol() {
         if (error.status === 401) {
           router.push('/login')
         }
+        console.log(error.response?.data)
+        
       }
       toast.error('Hubo un error al recibir las paginas')
       console.log(error);
-      throw new Error('Error al obtener las paginas');
     }
   }
 
@@ -139,7 +142,7 @@ export default function AgregarRol() {
             onBlur={handleBlur}
             onChange={handleChange}
           />
-          <Errors errors={errors.nombre} touched={touched.nombre} />
+          <Errores errores={errores?.nombres} />
         </div>
         <div className="">
           <h1 className="text-sm">Elija a que secciones pertenece: </h1>
@@ -155,6 +158,7 @@ export default function AgregarRol() {
               })
             }
           </section>
+          <Errores errores={errores?.paginas} />
         </div>
       </div>
       <button

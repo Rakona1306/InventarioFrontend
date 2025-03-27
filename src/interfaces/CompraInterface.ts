@@ -31,3 +31,11 @@ export interface ComprasPaginate {
 export interface ComprasPaginateActions {
   setComprasPaginate: (currentPage: number) => void;
 }
+
+export interface CompraErrorInterface {
+  cantidad: string[]
+  id_producto: string[]
+  fecha_creacion: string[]
+  fecha_vencimiento: string[]
+  comporbante: string[]
+}

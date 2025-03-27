@@ -1,18 +1,19 @@
 'use client'
 import React, { useEffect, useState } from 'react'
-import { Errors } from '../../form/Errors';
 import { InputForm } from '../../form/InputForm';
 import { useFormik } from 'formik';
-import { ProveedorInterface } from '@/interfaces/ProveedorInterface';
+import { ProveedorErrorInterface, ProveedorInterface } from '@/interfaces/ProveedorInterface';
 import { toast } from 'sonner';
 import { AxiosError } from 'axios';
 import { apiAuth } from '../../../fonts/helper/global';
 import { useRouter } from 'next/navigation';
 import { useAdmin } from '../../../context/AdminContext';
+import Errores from '../../form/Errores';
 
 export default function EditarProveedor({ proveedor, setProveedores }: { proveedor: ProveedorInterface, setProveedores: React.Dispatch<React.SetStateAction<ProveedorInterface[]>> }) {
   const [loading, setLoading] = useState(false)
   const router = useRouter()
+  const [errores, setErrores] = useState<ProveedorErrorInterface | null>(null)
   const { closeModal } = useAdmin()
     const {
       handleBlur,
@@ -35,11 +36,11 @@ export default function EditarProveedor({ proveedor, setProveedores }: { proveed
         setLoading(true)
         const updatedProveedor = {
           id: proveedor.id,
-          address: values.address,
+          direccion: values.address,
           ruc: values.ruc,
           email: values.email,
-          name: values.name,
-          phone: values.phone
+          nombre: values.name,
+          celular: values.phone
         }
         try {
           // const response = await apiAuth.put(`/proveedores/${updatedProveedor.id}`, updatedProveedor)
@@ -61,10 +62,10 @@ export default function EditarProveedor({ proveedor, setProveedores }: { proveed
             if (error.status === 401) {
               router.push('/login')
             }
+            setErrores(error.response?.data)
           }
           toast.error('Hubo un error actualizando el proveedor')
           console.log(error)
-          throw new Error('Error al actualizar el proveedor');
         } finally {
           setLoading(false)
         }
@@ -100,7 +101,7 @@ export default function EditarProveedor({ proveedor, setProveedores }: { proveed
                   onBlur={handleBlur}
                   onChange={handleChange}
                 />
-                <Errors errors={errors.name} touched={touched.name} />
+                <Errores errores={errores?.nombre} />
               </div>
               <div className="w-full lg:w-1/2">
                 <InputForm
@@ -113,7 +114,7 @@ export default function EditarProveedor({ proveedor, setProveedores }: { proveed
                   onBlur={handleBlur}
                   onChange={handleChange}
                 />
-                <Errors errors={errors.phone} touched={touched.phone} />
+                <Errores errores={errores?.celular} />
               </div>
             </div>
             <div className="w-full flex flex-wrap lg:flex-nowrap gap-4">
@@ -128,12 +129,12 @@ export default function EditarProveedor({ proveedor, setProveedores }: { proveed
                   onBlur={handleBlur}
                   onChange={handleChange}
                 />
-                <Errors errors={errors.email} touched={touched.email} />
+                <Errores errores={errores?.email} />
               </div>
               <div className="w-full lg:w-1/2">
                 <InputForm
                   id="ruc"
-                  label="Departamento del Proveedor"
+                  label="RUC del Proveedor"
                   name="ruc"
                   placeholder="Escribe el ruc del proveedor"
                   type="text"
@@ -141,10 +142,7 @@ export default function EditarProveedor({ proveedor, setProveedores }: { proveed
                   onBlur={handleBlur}
                   onChange={handleChange}
                 />
-                <Errors
-                  errors={errors.ruc}
-                  touched={touched.ruc}
-                />
+                <Errores errores={errores?.ruc} />
               </div>
             </div>
             <div className="w-full">
@@ -158,7 +156,7 @@ export default function EditarProveedor({ proveedor, setProveedores }: { proveed
                 onBlur={handleBlur}
                 onChange={handleChange}
               />
-              <Errors errors={errors.address} touched={touched.address} />
+              <Errores errores={errores?.direccion} />
             </div>
           </div>
           <button

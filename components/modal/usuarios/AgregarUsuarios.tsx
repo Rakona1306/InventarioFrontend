@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { apiAuth } from "../../../fonts/helper/global";
 import { useAdmin } from "../../../context/AdminContext";
 import { RolInterface } from "@/interfaces/RolInterface";
+import { UserErrorInterface } from "@/interfaces/ListUserInterface";
+import Errores from "../../form/Errores";
 
 export const AgregarUsuarios = () => {
   const [tel, setCelular] = useState<string>('')
@@ -18,6 +20,7 @@ export const AgregarUsuarios = () => {
   const [password, setPassword] = useState<string>('')
   const [loading, setLoading] = useState(false)
   const [roles, setRoles] = useState<RolInterface[]>([])
+  const [errores, setErrores] = useState<UserErrorInterface | null>(null)
 
   const { closeModal } = useAdmin()
 
@@ -63,15 +66,15 @@ export const AgregarUsuarios = () => {
     setLoading(true)
     console.log("Datos enviados")
     const newUser = {
-      tel,
+      celular: tel,
       dni,
-      age,
+      edad: Number(age),
       email,
       id_estado,
-      last_names,
-      names,
+      apellidos: last_names,
+      nombres: names,
       id_roles,
-      password
+      contraseña: password
     }
     try {
       const response = await apiAuth.post('register', newUser)
@@ -95,6 +98,7 @@ export const AgregarUsuarios = () => {
         if (error.status === 401) {
           window.location.href = '/login'
         }
+        setErrores(error.response?.data)
       }
       toast.error('Hubo un error agregando el nuevo usuario!')
       console.log(error)
@@ -153,6 +157,7 @@ export const AgregarUsuarios = () => {
             value={names}
             onChange={handleInputChange}
           />
+          <Errores errores={errores?.nombres} />
         </div>
         <div className="w-full lg:w-1/2">
           <InputForm
@@ -164,7 +169,9 @@ export const AgregarUsuarios = () => {
             value={last_names}
             onChange={handleInputChange}
           />
+          <Errores errores={errores?.apellidos} />
         </div>
+
       </div>
 
       <div className="w-full flex flex-col lg:flex-row gap-4">
@@ -178,9 +185,10 @@ export const AgregarUsuarios = () => {
             value={tel}
             onChange={handleInputChange}
           />
+          <Errores errores={errores?.celular} />
         </div>
         <div className="w-full lg:w-1/2 flex flex-col lg:flex-row gap-4">
-          <div className="w-full lg:w-1/2">
+          <div className="w-full lg:w-full">
             <InputForm
               id="age"
               label="Edad"
@@ -190,18 +198,7 @@ export const AgregarUsuarios = () => {
               onBlur={() => setEdad(0)}
               onChange={handleInputChange}
             />
-          </div>
-
-          <div className="w-full lg:w-1/2">
-            <InputForm
-              id="dni"
-              label="DNI"
-              name="dni"
-              placeholder="Escribe el dni"
-              type="number"
-              className="appearance-none"
-              onChange={handleInputChange}
-            />
+            <Errores errores={errores?.edad} />
           </div>
         </div>
       </div>
@@ -216,6 +213,7 @@ export const AgregarUsuarios = () => {
             value={email}
             onChange={handleInputChange}
           />
+          <Errores errores={errores?.email} />
         </div>
         <div className="w-full lg:w-1/2">
           <InputForm
@@ -227,6 +225,7 @@ export const AgregarUsuarios = () => {
             value={password}
             onChange={handleInputChange}
           />
+          <Errores errores={errores?.contraseña} />
         </div>
       </div>
 
@@ -250,7 +249,20 @@ export const AgregarUsuarios = () => {
                 ))
               }
             </select>
+            <Errores errores={errores?.id_roles} />
           </div>
+        </div>
+        <div className="w-full lg:w-1/2">
+          <InputForm
+            id="dni"
+            label="DNI o Pasaporte"
+            name="dni"
+            placeholder="Escribe el dni"
+            type="text"
+            className="appearance-none"
+            onChange={handleInputChange}
+          />
+          <Errores errores={errores?.dni} />
         </div>
       </div>
 

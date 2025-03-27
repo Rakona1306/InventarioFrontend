@@ -1,17 +1,19 @@
 import { useFormik } from "formik"
 import { InputForm } from "../../form/InputForm"
-import { Errors } from "../../form/Errors"
 import { apiAuth } from "../../../fonts/helper/global"
 import { AxiosError } from "axios"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Insumo } from "@/interfaces/InsumosInterface"
+import { SalidaErrorInterface } from "@/interfaces/SalidaInterface"
+import Errores from "../../form/Errores"
 
 export const AgregarSalida = () => {
   const router = useRouter()
 
   const [productos, setProductos] = useState<Insumo[]>([])
+  const [errores, setErrores] = useState<SalidaErrorInterface | null>(null)
 
   async function getProductos() {
     const response = await apiAuth.get('/insumos')
@@ -23,8 +25,6 @@ export const AgregarSalida = () => {
     handleSubmit,
     handleChange,
     handleBlur,
-    errors,
-    touched,
     values,
   } = useFormik({
     initialValues: {
@@ -54,6 +54,7 @@ export const AgregarSalida = () => {
           if (error.status === 401) {
             router.push('/login')
           }
+          setErrores(error.response?.data)
         }
         toast.error('Error creando la salida')
         console.log(error)
@@ -87,6 +88,7 @@ export const AgregarSalida = () => {
                 ))
               }
             </select>
+            <Errores errores={errores?.id_producto} />
           </div>
           <div className="w-full lg:w-1/2">
             <InputForm
@@ -99,7 +101,7 @@ export const AgregarSalida = () => {
               onBlur={handleBlur}
               onChange={handleChange}
             />
-            <Errors errors={errors.cantidad} touched={touched.cantidad} />
+            <Errores errores={errores?.cantidad} />
           </div>
         </section>
       </div>

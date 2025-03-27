@@ -35,3 +35,14 @@ export interface UsersPaginate {
 export interface UsersPaginateActions {
   setUsersPaginate: (currentPage: number) => void;
 }
+
+export interface UserErrorInterface {
+  nombres: string[]
+  apellidos: string[]
+  celular: string[]
+  email: string[]
+  dni: string[]
+  edad: string[]
+  id_roles: string[]
+  contraseña: string[]
+}

@@ -22,3 +22,8 @@ export interface SalidasPaginate {
 export interface SalidasPaginateActions {
   setSalidasPaginate: (currentPage: number) => void;
 }
+
+export interface SalidaErrorInterface {
+  cantidad: string[]
+  id_producto: string[]
+}

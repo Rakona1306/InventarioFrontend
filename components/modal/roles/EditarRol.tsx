@@ -2,20 +2,21 @@
 import { RolInterface } from "@/interfaces/RolInterface";
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
-import { Errors } from "../../form/Errors";
 import { InputForm } from "../../form/InputForm";
 import { EditarRolSchema } from "@/schemas/RolSchemas";
-import { PaginasInterface } from "@/interfaces/PaginasInterface";
+import { PaginasErrorInterface, PaginasInterface } from "@/interfaces/PaginasInterface";
 import { toTitleCase } from "../../../logic/parseToTitle";
 import { toast } from "sonner";
 import { AxiosError } from "axios";
 import { apiAuth } from "../../../fonts/helper/global";
 import { useAdmin } from "../../../context/AdminContext";
 import { useRouter } from "next/navigation";
+import Errores from "../../form/Errores";
 
 export default function EditarRoles({ rol, setRoles }: { rol: RolInterface, setRoles: React.Dispatch<React.SetStateAction<RolInterface[]>> }) {
   const router = useRouter()
   const [paginas, setPaginas] = useState<PaginasInterface[]>([])
+  const [errores, setErrores] = useState<PaginasErrorInterface | null>(null);
   const [id] = useState(rol.id);
   const { closeModal } = useAdmin()
   const Id_arrays: number[] = []
@@ -23,7 +24,7 @@ export default function EditarRoles({ rol, setRoles }: { rol: RolInterface, setR
     Id_arrays.push(item.id)
   })
   const [selectedValues, setSelectedValues] = useState<number[]>(Id_arrays);
-  const { handleBlur, handleChange, handleSubmit, errors, values, touched } =
+  const { handleBlur, handleChange, handleSubmit, values } =
     useFormik({
       initialValues: {
         name: rol.name,
@@ -32,7 +33,7 @@ export default function EditarRoles({ rol, setRoles }: { rol: RolInterface, setR
       onSubmit: async (values) => {
         const updatedRol = {
           id: id,
-          name: values.name,
+          nombres: values.name,
           paginas: selectedValues
         }
         try {
@@ -54,6 +55,7 @@ export default function EditarRoles({ rol, setRoles }: { rol: RolInterface, setR
             if (error.status === 401) {
               window.location.href = '/login'
             }
+            setErrores(error.response?.data)
           }
           toast.error('Hubo un error actualizando el rol')
           console.log(error)
@@ -113,7 +115,7 @@ export default function EditarRoles({ rol, setRoles }: { rol: RolInterface, setR
             onBlur={handleBlur}
             onChange={handleChange}
           />
-          <Errors errors={errors.name} touched={touched.name} />
+          <Errores errores={errores?.nombres} />
         </div>
         <div className="">
           <h1 className="text-sm">Elija a que secciones pertenece: </h1>
@@ -129,6 +131,7 @@ export default function EditarRoles({ rol, setRoles }: { rol: RolInterface, setR
               })
             }
           </section>
+          <Errores errores={errores?.paginas} />
         </div>
       </div>
       <button

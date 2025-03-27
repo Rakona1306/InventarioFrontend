@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { InputForm } from "../../form/InputForm";
-import { ListUserInterface } from "@/interfaces/ListUserInterface";
+import { ListUserInterface, UserErrorInterface } from "@/interfaces/ListUserInterface";
 import { useFormik } from "formik";
-import { EditUserSchema } from "@/schemas/AuthSchemas";
-import { Errors } from "../../form/Errors";
 import { RolInterface } from "@/interfaces/RolInterface";
 import { AxiosError } from "axios";
 import { toast } from "sonner";
 import { apiAuth } from "../../../fonts/helper/global";
 import { useAdmin } from "../../../context/AdminContext";
+import Errores from "../../form/Errores";
 
 export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInterface, setUsuarios: React.Dispatch<React.SetStateAction<ListUserInterface[]>> }) => {
   const [id] = useState(usuario.id)
   const { closeModal } = useAdmin()
   const [roles, setRoles] = useState<RolInterface[]>([])
+  const [errores, setErrores] = useState<UserErrorInterface | null>(null)
 
   const getRoles = async () => {
     try {
@@ -60,21 +60,20 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
       edad: 0,
       dni: "",
     },
-    validationSchema: EditUserSchema,
     onSubmit: async (values) => {
       if (loading) return
       setLoading(true)
       try {
         const updatedUser = {
-          age: values.edad,
-          dni: values.dni,
+          edad: values.edad,
+          dni: String(values.dni),
           email: values.email,
           id_estado: 1,
           id_roles: values.id_roles,
-          last_names: values.apellidos,
-          names: values.nombres,
-          password: values.contrasena,
-          tel: values.celular,
+          apellidos: values.apellidos,
+          nombres: values.nombres,
+          contraseña: values.contrasena,
+          celular: values.celular,
           id: id
         }
         // const response = await apiAuth.patch('/user', updatedUser)
@@ -100,10 +99,13 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
           if (error.status === 401) {
             window.location.href = '/login'
           }
+          setErrores(error.response?.data)
         }
         console.log(error)
         toast.error('Hubo un error actualizando el usuario')
         throw new Error('Error al actualizar el usuario')
+      } finally {
+        setLoading(false)
       }
     },
   });
@@ -155,7 +157,7 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
               onBlur={handleBlur}
               onChange={handleChange}
             />
-            <Errors errors={errors.nombres} touched={touched.nombres} />
+            <Errores errores={errores?.nombres} />
           </div>
           <div className="w-full lg:w-1/2">
             <InputForm
@@ -168,7 +170,7 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
               onBlur={handleBlur}
               onChange={handleChange}
             />
-            <Errors errors={errors.apellidos} touched={touched.apellidos} />
+            <Errores errores={errores?.apellidos} />
           </div>
         </div>
         <div className="w-full flex flex-col lg:flex-row gap-4">
@@ -183,10 +185,10 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
               onBlur={handleBlur}
               onChange={handleChange}
             />
-            <Errors errors={errors.celular} touched={touched.celular} />
+            <Errores errores={errores?.celular} />
           </div>
           <div className="w-full lg:w-1/2 flex flex-col lg:flex-row gap-4">
-            <div className="w-full lg:w-1/2">
+            <div className="w-full lg:w-full">
               <InputForm
                 id="edad"
                 label="Edad"
@@ -197,22 +199,7 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
                 onBlur={handleBlur}
                 onChange={handleChange}
               />
-              <Errors errors={errors.edad} touched={touched.edad} />
-            </div>
-
-            <div className="w-full lg:w-1/2">
-              <InputForm
-                id="dni"
-                label="DNI"
-                name="dni"
-                placeholder="Escribe el dni"
-                type="number"
-                className="appearance-none"
-                value={values.dni}
-                onBlur={handleBlur}
-                onChange={handleChange}
-              />
-              <Errors errors={errors.dni} touched={touched.dni} />
+              <Errores errores={errores?.edad} />
             </div>
           </div>
         </div>
@@ -228,7 +215,7 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
               onBlur={handleBlur}
               onChange={handleChange}
             />
-            <Errors errors={errors.email} touched={touched.email} />
+            <Errores errores={errores?.email} />
           </div>
           <div className="w-full lg:w-1/2">
             <InputForm
@@ -241,7 +228,7 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
               onBlur={handleBlur}
               onChange={handleChange}
             />
-            <Errors errors={errors.contrasena} touched={touched.contrasena} />
+            <Errores errores={errores?.contraseña} />
           </div>
         </div>
 
@@ -269,8 +256,22 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
                   })
                 }
               </select>
-              <Errors errors={errors.id_roles} touched={touched.id_roles} />
+              <Errores errores={errores?.id_roles} />
             </div>
+          </div>
+          <div className="w-full lg:w-1/2">
+            <InputForm
+              id="dni"
+              label="DNI o Pasaporte"
+              name="dni"
+              placeholder="Escribe el dni"
+              type="text"
+              className="appearance-none"
+              value={values.dni}
+              onBlur={handleBlur}
+              onChange={handleChange}
+            />
+            <Errores errores={errores?.dni} />
           </div>
         </div>
       </div>
