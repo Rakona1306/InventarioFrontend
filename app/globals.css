@@ -10,6 +10,11 @@ body::-webkit-scrollbar{
   width: 8px;
 }
 
+@font-face {
+  font-family: 'All_Round_Gothic';
+  src: url('/assets/fonts/All_Round_Gothic/Demo_Fonts/FontsFree-Net-All-Round-Gothic-Medium.ttf') format('truetype');
+}
+
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -42,4 +47,35 @@ input[type="number"] {
 
 .modales::-webkit-scrollbar-thumb:hover {
   background: #555;
+}
+
+.loaderSubmit {
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  border-left-color: transparent;
+  border-radius: 50%;
+}
+
+.loaderSubmit {
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  border-left-color: transparent;
+  width: 22px;
+  height: 22px;
+}
+
+.loaderSubmit {
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  border-left-color: transparent;
+  width: 22px;
+  height: 22px;
+  animation: spin89345 1s linear infinite;
+}
+
+@keyframes spin89345 {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }

@@ -15,13 +15,13 @@ export const EditAndDeleteButtons = ({
       <p className='lg:hidden font-bold'>Acciones: </p>
       <div className="flex gap-8 lg:gap-3">
         <button title="ver" type="button" className="text-blue-500" onClick={onView}>
-          <FaEye size={23} />
+          <FaEye size={20} />
         </button>
         <button title="edit" type="button" className="text-green-500" onClick={onEdit}>
-          <FaPencil size={23} />
+          <FaPencil size={20} />
         </button>
         <button title="delete" type="button" className="text-red-500" onClick={onDelete}>
-          <FaTrashCan size={23} />
+          <FaTrashCan size={20} />
         </button>
       </div>
     </div>

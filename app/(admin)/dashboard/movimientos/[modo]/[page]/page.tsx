@@ -12,7 +12,7 @@ export default async function MovimientosPage ({
 }) {
   const { modo, page } = await params
   if (modo === 'compras') {
-    const data: ComprasResponse = await getServerSideProps(`compras/10/${page}`)
+    const data: ComprasResponse = await getServerSideProps(`comprasMov/10/${page}`)
 
     return (
       <>
@@ -21,7 +21,7 @@ export default async function MovimientosPage ({
     )
   }
   else if (modo === 'salidas') {
-    const data: SalidasResponse = await getServerSideProps(`salidas/10/${page}`)
+    const data: SalidasResponse = await getServerSideProps(`salidasMov/10/${page}`)
 
     return (
       <>

@@ -10,12 +10,15 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { AxiosError } from "axios";
 import { useAdmin } from "../../../context/AdminContext";
+import { InsumoErrores } from "@/interfaces/ErroresResponse";
+import Errores from "../../form/Errores";
 
 export const EditarInsumo = ({ insumo, setInsumos }: { insumo: Insumo, setInsumos: React.Dispatch<React.SetStateAction<Insumo[]>> }) => {
   const router = useRouter()
   const [proveedores, setProveedores] = useState<ProveedorInterface[]>([])
   const [categorias, setCategorias] = useState<CategoriaInterface[]>([])
   const [loading, setLoading] = useState(false)
+  const [errores, setErrores] = useState<InsumoErrores | null>(null)
   const { closeModal } = useAdmin()
   const {
     handleSubmit,
@@ -68,6 +71,7 @@ export const EditarInsumo = ({ insumo, setInsumos }: { insumo: Insumo, setInsumo
           if (error.status === 401) {
             router.push('/login')
           }
+          setErrores(error.response?.data)
         }
         toast.error('Hubo un error editando el producto');
         throw error;
@@ -163,6 +167,7 @@ export const EditarInsumo = ({ insumo, setInsumos }: { insumo: Insumo, setInsumo
             onChange={handleChange}
             value={values.nombre}
           />
+          <Errores errores={errores?.nombre} />
         </div>
         <div className="w-full lg:w-1/2 flex flex-col lg:flex-row gap-4">
           <div className="w-full">
@@ -176,6 +181,7 @@ export const EditarInsumo = ({ insumo, setInsumos }: { insumo: Insumo, setInsumo
               value={values.precio}
               onChange={handleChange}
             />
+            <Errores errores={errores?.precio} />
           </div>
 
         </div>
@@ -200,10 +206,11 @@ export const EditarInsumo = ({ insumo, setInsumos }: { insumo: Insumo, setInsumo
               })
             }
           </select>
+          <Errores errores={errores?.id_categoria} />
         </div>
         <div className="w-full lg:w-1/2">
           <label htmlFor="categoria" className="block text-sm text-black-900">
-            Categoría
+            Proveedores
           </label>
           <select
             title="id_proveedor"
@@ -221,6 +228,7 @@ export const EditarInsumo = ({ insumo, setInsumos }: { insumo: Insumo, setInsumo
               })
             }
           </select>
+          <Errores errores={errores?.id_proveedor} />
         </div>
       </div>
 
@@ -241,6 +249,7 @@ export const EditarInsumo = ({ insumo, setInsumos }: { insumo: Insumo, setInsumo
             onChange={handleChange}
             className="mt-1 h-[200px] max-h-[200px] block w-full px-4 py-2 border-2 rounded-main shadow-sm focus:outline-none focus:border-secundario-300 "
           ></textarea>
+          <Errores errores={errores?.descripcion} />
         </div>
       </div>
 

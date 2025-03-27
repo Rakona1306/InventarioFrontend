@@ -33,7 +33,7 @@ export default function InsumosPagina({ insumosData }: { insumosData: InsumosRes
       <div className="w-full mt-14 lg:mt-10 flex max-lg:px-2 items-center mb-6 justify-between">
         <div className="w-fit flex items-center gap-6">
           <motion.h2
-            className="text-2xl font-medium"
+            className="text-2xl font-bold font-logosperu"
             initial={{ opacity: 0, x: -60 }}
             animate={{ opacity: 1, x: 0 }}
           >
