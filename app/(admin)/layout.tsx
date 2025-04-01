@@ -7,6 +7,12 @@ import { ReactNode } from "react";
 import { redirect } from "next/navigation"
 import { getServerSideProps } from "@/logic/getServerSideProps";
 import Footer from "../../components/estructura/Footer";
+import { Inter } from "next/font/google";
+
+export const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"]
+})
 
 export default async function AdminLayout({
   children,
@@ -17,21 +23,23 @@ export default async function AdminLayout({
     const me: Me = await getServerSideProps(`me`)
     console.log(me)
     return (
-      <AdminProvider>
-        <Header me={me} />
-        <section className="w-full relative flex justify-between h-[calc(100dvh-80px)]">
-          <SectionsRender me={me} />
-          <div className="w-full flex-1 lg:p-8 overflow-y-auto bg-gray-100">
-            {children}
-            <Footer />
-          </div>
-        </section>
-        <ModalRender />
+      <div className={`${inter.className} antialiased`}>
+        <AdminProvider>
+          <Header me={me} />
+          <section className="w-full relative flex justify-between h-[calc(100dvh-80px)]">
+            <SectionsRender me={me} />
+            <div className="w-full flex-1 lg:p-8 overflow-y-auto bg-gray-100">
+              {children}
+              <Footer />
+            </div>
+          </section>
+          <ModalRender />
 
-      </AdminProvider>
+        </AdminProvider>
+      </div>
     );
   } catch (error) {
-    
+
     console.error('Error fetching /me:', error);
     // Maneja el error aquí, por ejemplo, mostrando un mensaje de error al usuario
     redirect('/login')

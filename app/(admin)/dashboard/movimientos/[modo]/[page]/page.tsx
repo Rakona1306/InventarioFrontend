@@ -7,25 +7,29 @@ import { SalidasResponse } from "@/interfaces/SalidaInterface"
 
 export default async function MovimientosPage ({
   params,
+  searchParams
 }: {
   params: Promise<{ modo: string, page: string }>
+  searchParams: Promise<{ nombre?: string, orden?: string, fecha?: string}>
 }) {
   const { modo, page } = await params
+  const { orden, nombre, fecha } = await searchParams
+
   if (modo === 'compras') {
-    const data: ComprasResponse = await getServerSideProps(`comprasMov/10/${page}`)
+    const data: ComprasResponse = await getServerSideProps(`comprasMov/10/${page}${nombre ? `/${nombre}` : '/todos'}${orden ? `/${orden}` : '/desc'}${fecha ? `/${fecha}` : '/todos'}`)
 
     return (
       <>
-        <ComprasMovPagina comprasData={data} />
+        <ComprasMovPagina comprasData={data} nombreFecha={fecha} nombreOrden={orden} nombreProducto={nombre} />
       </>
     )
   }
   else if (modo === 'salidas') {
-    const data: SalidasResponse = await getServerSideProps(`salidasMov/10/${page}`)
+    const data: SalidasResponse = await getServerSideProps(`salidasMov/10/${page}${nombre ? `/${nombre}` : '/todos'}${orden ? `/${orden}` : '/desc'}${fecha ? `/${fecha}` : '/todos'}`)
 
     return (
       <>
-        <SalidasMovPagina salidasData={data} />
+        <SalidasMovPagina salidasData={data} nombreFecha={fecha} nombreOrden={orden} nombreProducto={nombre} />
       </>
     )
   } else {

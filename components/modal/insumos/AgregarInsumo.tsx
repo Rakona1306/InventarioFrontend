@@ -279,7 +279,7 @@ export const AgregarInsumo = () => {
         <input
           type="file"
           id="comprobante"
-          accept="application/pdf"
+          accept="image/*, application/pdf, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document"
           name="comprobante"
           onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
             const file = event.currentTarget.files?.[0] || null;

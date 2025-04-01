@@ -1,5 +1,5 @@
+
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import ReactQueryContext from "../context/ReactQueryContext";
@@ -13,20 +13,15 @@ export const metadata: Metadata = {
   }
 };
 
-export const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"]
-})
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`antialiased`}>
       <body
-        className={`${inter.className} antialiased`}
+        
       >
         <ReactQueryContext>
           <Toaster position="top-center" richColors />

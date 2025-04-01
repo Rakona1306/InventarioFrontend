@@ -31,11 +31,11 @@ export default function ListCategorias({ categorias, setCategorias }: { categori
         >
           <div className="w-full lg:col-span-1 flex max-lg:flex-col lg:items-center text-sm justify-center">
             <p className='lg:hidden font-bold'>Código: </p>
-            <p className="line-clamp-1 truncate lg:text-center text-sm">{categoria.id}</p>
+            <p className="w-fit line-clamp-1 truncate lg:text-center text-sm">{categoria.id}</p>
           </div>
           <div className="w-full lg:col-span-3 flex max-lg:flex-col lg:items-center text-sm justify-center line-clamp-1 truncate relative">
             <p className='lg:hidden font-bold'>Nombre: </p>
-            <p className="line-clamp-1 truncate lg:text-center ">{categoria.nombre}</p>
+            <p className="w-fit line-clamp-1 truncate lg:text-center ">{categoria.nombre}</p>
           </div>
           <div className="w-full lg:col-span-3 flex max-lg:flex-col lg:items-center text-sm justify-center">
             <p className='lg:hidden font-bold'>Registrado en: </p>

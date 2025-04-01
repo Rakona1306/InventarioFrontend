@@ -7,6 +7,8 @@ import { MdLogout } from "react-icons/md";
 import { useRouter } from 'next/navigation'
 import { apiURL } from '../../fonts/helper/global'
 import { Me } from '@/interfaces/MyInfoInterface'
+import { GrUserManager } from 'react-icons/gr'
+import { TbUserCode } from 'react-icons/tb'
 
 export const CardHeaderUser = ({ me }: { me: Me }) => {
   const router = useRouter()
@@ -53,12 +55,27 @@ export const CardHeaderUser = ({ me }: { me: Me }) => {
               className='z-50 absolute right-0 border-2 border-black-main rounded-lg shadow-md shadow-black-main top-20 bg-white-main p-5 w-[270px] flex flex-col gap-3'
             >
               <h1 className='font-bold border-b-2 border-b-black-main pb-4'>Opciones del Usuario</h1>
+              <a 
+                href="https://api.whatsapp.com/send?phone=51987038024&text=Buenas%20%2C%20tengo%20una%20consulta%20"
+                className='w-full flex gap-2 items-center hover:translate-x-1 transition-all duration-300'
+              >
+                <span className='text-rojo_section'><GrUserManager size={29} /></span>
+                <span>Ventas</span>
+              </a>
+              <a 
+                href="https://api.whatsapp.com/send?phone=51982408652&text=Buenas%20%2C%20tengo%20una%20consulta%20"
+                className='w-full flex gap-2 items-center hover:translate-x-1 transition-all duration-300'
+              >
+                <span className='text-rojo_section'><TbUserCode size={29} /></span>
+                <span>Soporte</span>
+              </a>
               <button 
                 onClick={logout}
                 type='button' 
-                className='w-full flex gap-2 items-center hover:translate-x-1 transition-all duration-300'>
-                <MdLogout size={25}/>
-                <span>Cerrar Sesion</span>
+                className='w-full flex gap-2 items-center hover:translate-x-1 transition-all duration-300'
+              >
+                <span className='text-rojo_section'><MdLogout size={29}/></span>
+                <span>Cerrar Sesión</span>
               </button>
             </motion.div>
           )

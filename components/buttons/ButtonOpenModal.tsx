@@ -23,7 +23,7 @@ export const ButtonOpenModal = ({
         openModal();
         setModalContent(modal);
       }}
-      className={`flex rounded-main  bg-black-main text-white-main py-2 px-5 transition-all duration-200 ease-out hover:bg-black-900 ${
+      className={`flex rounded-main  bg-black-main text-white-main py-2 px-5 text-sm transition-all duration-200 ease-out hover:bg-black-900 ${
         className ?? ""
       }`}
     >

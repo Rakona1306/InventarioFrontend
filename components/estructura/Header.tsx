@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 'use client'
 import React from "react";
 import { WrapperContent } from "./WrapperContent";
@@ -15,9 +16,9 @@ export const Header = ({ me }: { me: Me }) => {
     >
       <WrapperContent className="flex justify-between items-center py-6 h-full">
         <div className="w-fit flex items-center">
-          <img src={Logos.src} width={10} height={10} className="w-24"/>
+          <img src={Logos.src} width={10} height={10} className="w-24" alt="Logos" />
         </div>
-        <div className="font-bold font-logosperu text-3xl text-white-main">
+        <div className="font-bold font-logosperu text-3xl text-white-main max-xl:hidden">
           <h1>Sistema de Inventario</h1>
         </div>
         <div className="w-fit flex items-center gap-8">

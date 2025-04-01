@@ -34,16 +34,16 @@ export default function ListaUsuarios({ usuarios, setUsuarios }: { usuarios: Lis
         >
           <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center">
             <p className='lg:hidden font-bold'>Nombres Completos: </p>
-            <p className="line-clamp-1 text-ellipsis lg:text-center text-sm">{`${usuario.names} ${usuario.last_names
+            <p className="truncate w-fit lg:text-center text-sm">{`${usuario.names} ${usuario.last_names
               }`}</p>
           </div>
           <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center ">
             <p className='lg:hidden font-bold'>Celular: </p>
-            <p className="line-clamp-1 text-ellipsis truncate lg:text-center text-sm">{usuario.tel}</p>
+            <p className="w-fit truncate lg:text-center text-sm">{usuario.tel}</p>
           </div>
           <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center ">
             <p className='lg:hidden font-bold'>Email: </p>
-            <p className="line-clamp-1 text-ellipsis truncate lg:text-center text-sm">{usuario.email}</p>
+            <p className="w-fit truncate lg:text-center text-sm">{usuario.email}</p>
           </div>
           <div className="w-full lg:col-span-2 gap-3 flex max-lg:flex-col lg:items-center text-sm justify-center ">
             <p className='lg:hidden font-bold'>Estado: </p>
@@ -59,7 +59,7 @@ export default function ListaUsuarios({ usuarios, setUsuarios }: { usuarios: Lis
           </div>
           <div className="w-full lg:col-span-2 flex max-lg:flex-col lg:items-center text-sm justify-center ">
             <p className='lg:hidden font-bold'>Rol: </p>
-            <p className="line-clamp-1 text-ellipsis truncate lg:text-center text-sm">{usuario.roles?.name}</p>
+            <p className="w-fit truncate lg:text-center text-sm">{usuario.roles?.name}</p>
           </div>
           <EditAndDeleteButtons
             onView={() => handleViewUsuario(usuario)}
