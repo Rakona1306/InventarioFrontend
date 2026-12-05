@@ -26,7 +26,7 @@ export default function EliminarUsuario(props: EliminarUsuarioProps) {
     setLoading(true)
     try {
       // const response = await apiAuth.delete(`/user/${id}`)
-      const response = await apiAuth.post(`/deleteUser/${props.id}`)
+      const response = await apiAuth.delete(`/usuarios/${props.id}`)
       if (response.status === 401) {
         router.push('/login')
       }

@@ -2,7 +2,9 @@
 import { useFormik } from "formik";
 import React, { useEffect, useState } from "react";
 import { InputForm } from "../../form/InputForm";
-import { PaginasErrorInterface, PaginasInterface } from "@/interfaces/PaginasInterface";
+import { PaginasInterface } from "@/interfaces/PaginasInterface";
+import { RolErrorResponse } from "@/interfaces/RolInterface";
+import { RolSchema } from "@/schemas/RolSchemas";
 import { toTitleCase } from "../../../logic/parseToTitle";
 import { AxiosError } from "axios";
 import { apiAuth } from "../../../fonts/helper/global";
@@ -17,7 +19,7 @@ export default function AgregarRol() {
   // logica para guardar los permisos
   const [selectedValues, setSelectedValues] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
-  const [errores, setErrores] = useState<PaginasErrorInterface | null>(null);
+  const [errores, setErrores] = useState<RolErrorResponse | null>(null);
   const router = useRouter()
 
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -42,41 +44,30 @@ export default function AgregarRol() {
     initialValues: {
       nombre: "",
     },
+    validationSchema: RolSchema,
     onSubmit: async (values) => {
       if (loading) return
       setLoading(true)
-      const newRol = {
-        nombres: values.nombre,
-        paginas: selectedValues
-      }
+      setErrores(null)
       try {
-
-        const response = await apiAuth.post('/roles', newRol, {
-          headers: {
-            'Content-Type': 'application/json'
-          }
+        await apiAuth.post('/roles', {
+          nombre: values.nombre,
+          paginas: selectedValues,
         })
-
-        if (response.status === 401) {
-          router.push('/login')
-        }
-        if (response.status !== 200) {
-          throw new Error('error')
-        }
-        if (response.status === 200) {
-          toast.success('Rol Creado Correctamente')
-          window.location.reload()
-        }
+        toast.success('Rol creado correctamente')
+        window.location.reload()
       } catch (error) {
         if (error instanceof AxiosError) {
-          if (error.status === 401) {
+          if (error.response?.status === 401) {
             router.push('/login')
+            return
           }
           setErrores(error.response?.data)
+          toast.error(error.response?.data?.message || error.response?.data?.error || 'Hubo un error creando el rol')
+        } else {
+          toast.error('Hubo un error creando el rol')
         }
-        toast.error('Hubo un error creando el rol')
-        console.log(error);
-        throw new Error('Error al crear el rol');
+        console.log(error)
       } finally {
         setLoading(false)
       }
@@ -101,7 +92,7 @@ export default function AgregarRol() {
 
   const getPaginas = async () => {
     try {
-      const response = await apiAuth.get(`/paginas`)
+      const response = await apiAuth.get(`/paginas`, { params: { limite: 500 } })
 
       if (response.status === 401) {
         router.push('/login')
@@ -109,7 +100,7 @@ export default function AgregarRol() {
       if (response.status !== 200) {
         throw new Error('Error al obtener las paginas');
       }
-      setPaginas(response.data)
+      setPaginas(response.data.data)
     } catch (error) {
       if (error instanceof AxiosError) {
         if (error.status === 401) {
@@ -142,7 +133,8 @@ export default function AgregarRol() {
             onBlur={handleBlur}
             onChange={handleChange}
           />
-          <Errores errores={errores?.nombres} />
+          {touched.nombre && errors.nombre && <span className="text-red-500">* {errors.nombre}</span>}
+          <Errores errores={errores?.errors?.nombre} />
         </div>
         <div className="">
           <h1 className="text-sm">Elija a que secciones pertenece: </h1>
@@ -158,7 +150,7 @@ export default function AgregarRol() {
               })
             }
           </section>
-          <Errores errores={errores?.paginas} />
+          <Errores errores={errores?.errors?.paginas} />
         </div>
       </div>
       <button

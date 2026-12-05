@@ -3,9 +3,9 @@
 import { TableTitle } from '@/interfaces/TableTitle';
 import React from 'react'
 import { parseToLocalTime } from '../../logic/parseToLocalTime';
-import { ListUserInterface } from '@/interfaces/ListUserInterface';
+import { Usuario } from '@/interfaces/Usuario';
 
-export default function UsuarioTable({ titlesTable, usuarios }: { titlesTable: TableTitle[], usuarios: ListUserInterface[] }) {
+export default function UsuarioTable({ titlesTable, usuarios }: { titlesTable: TableTitle[], usuarios: Usuario[] }) {
   return (
     <table id='tabla_usuarios' className='hidden'>
       <thead>
@@ -22,15 +22,15 @@ export default function UsuarioTable({ titlesTable, usuarios }: { titlesTable: T
       </thead>
       <tbody>
         {
-          usuarios.map((usuario: ListUserInterface) => (
+          usuarios.map((usuario: Usuario) => (
             <tr key={`row-${usuario.id}`}>
               <td className='w-full text-center'>{usuario.id}</td>
-              <td>{usuario.names}</td>
-              <td>{usuario.last_names}</td>
+              <td>{usuario.nombres}</td>
+              <td>{usuario.apellidos}</td>
               <td>{usuario.dni}</td>
-              <td>{usuario.tel}</td>
+              <td>{usuario.telefono}</td>
               <td>{usuario.email}</td>
-              <td>{usuario.roles?.name}</td>
+              <td>{usuario.rol}</td>
               <td className='w-full text-center'>{parseToLocalTime(usuario.created_at)}</td>
               <td className='w-full text-center'>{parseToLocalTime(usuario.updated_at)}</td>
             </tr>

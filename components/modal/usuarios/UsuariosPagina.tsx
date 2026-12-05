@@ -1,9 +1,8 @@
 'use client'
 
-import { ListUserInterface, UsersResponse } from '@/interfaces/ListUserInterface'
+import { UsersResponse } from '@/interfaces/ListUserInterface'
 import { Pagination, Stack } from '@mui/material';
-import React, { useState } from 'react'
-import { HeadTablePC } from '../../dashboard/table/HeadTablePC';
+import React, { useEffect, useState } from 'react'
 import { ButtonOpenModal } from '../../buttons/ButtonOpenModal';
 import { motion } from 'framer-motion';
 import { AgregarUsuarios } from './AgregarUsuarios';
@@ -13,14 +12,7 @@ import { TableTitle } from '@/interfaces/TableTitle';
 import { RiFileExcel2Fill } from 'react-icons/ri';
 import UsuarioTable from '../../tables/UsuarioTable';
 import useExcel from '../../../hooks/useExcel';
-
-const ItemsUsuariosTable: TableTitle[] = [
-  { nombre: "Nombre Completo", className: "lg:col-span-2" },
-  { nombre: "Celular", className: "lg:col-span-2" },
-  { nombre: "Email", className: "lg:col-span-2 " },
-  { nombre: "Estado", className: "lg:col-span-2 " },
-  { nombre: "Rol", className: "lg:col-span-2 " },
-];
+import { Usuario } from '@/interfaces/Usuario';
 
 const RolesTable: TableTitle[] = [
   { nombre: "ID Usuario", className: "lg:col-span-1" },
@@ -38,9 +30,12 @@ export default function UsuariosPagina({ usuariosData }: { usuariosData: UsersRe
   const router = useRouter()
   const { handleExcel } = useExcel()
 
-  const [usuarios, setUsuarios] = useState<ListUserInterface[]>(usuariosData.users)
+  const [usuarios, setUsuarios] = useState<Usuario[]>(usuariosData.usuarios || [])
+  // Al cambiar de página el server page trae datos nuevos: resincroniza el estado local
+  useEffect(() => { setUsuarios(usuariosData.usuarios || []) }, [usuariosData])
   function nextPage(e: React.ChangeEvent<unknown>, value: number) {
-    router.push(`/dashboard/usuarios/${value}`)
+    // /dashboard/usuarios/{id} es la ficha del usuario; la página va por query
+    router.push(`/dashboard/usuarios?page=${value}`)
   }
 
   return (
@@ -72,18 +67,12 @@ export default function UsuariosPagina({ usuariosData }: { usuariosData: UsersRe
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
-        className="w-full bg-white-main overflow-x-auto hover:shadow-xl hover:shadow-gray-400 rounded-xl duration-300 transition-all"
+        className="w-full space-y-4"
       >
-        <HeadTablePC
-          titlesTable={ItemsUsuariosTable}
-          className="mb-6 flex gap-5 bg-gradient-to-b from-red-500 to-red-600 xl:grid-cols-12 text-white-main border-b py-5 max-lg:hidden rounded-t-xl"
-        />
-        <div className='w-full min-h-[45dvh] bg-white-main px-3'>
-          <ListaUsuarios usuarios={usuarios} setUsuarios={setUsuarios} />
-        </div>
+        <ListaUsuarios usuarios={usuarios} setUsuarios={setUsuarios} />
         <div className='w-full flex justify-center py-5'>
           <Stack spacing={2}>
-            <Pagination count={usuariosData.totalPages} page={usuariosData.currentPage} onChange={nextPage} />
+            <Pagination count={usuariosData.pagination.totalPages} page={usuariosData.pagination.page} onChange={nextPage} />
           </Stack>
         </div>
       </motion.div>

@@ -1,27 +1,27 @@
-import { EstadoInterface } from "./EstadoInterface";
-import { RolInterface } from "./RolInterface";
+import { Usuario } from "./Usuario";
 
 export interface ListUserInterface {
-  id?: number;
-  names: string;
-  last_names: string;
-  tel: string;
+  id: number;
+  nombres: string;
+  apellidos: string;
+  telefono: string;
   email: string;
-  id_estado: number;
-  id_roles: number;
   dni: string;
-  age: number;
-  password?: string;
-  estado?: EstadoInterface
-  roles?: RolInterface
-  created_at?: Date
-  updated_at?: Date
+  edad: number;
+  rol: string;
+  id_role: number;
+  created_at: Date
+  updated_at: Date
 }
 
 export interface UsersResponse {
-  users: ListUserInterface[];
-  currentPage: number;
-  totalPages: number;
+  usuarios: Usuario[];
+  pagination: { 
+    page: number;
+    totalPages: number;
+    limit: number;
+    total: number;
+  }
 }
 
 export interface UserResponse {

@@ -31,10 +31,10 @@ export const FormLogin = ({router}: {router: AppRouterInstance}) => {
       console.log(response);
 
       if (response.status === 200) {
-        localStorage.setItem("token", response.data.token);
+        localStorage.setItem("token", response.data.access_token);
         toast.success(response.data.message);
         setLoadLogin(true);
-        router.push(`/dashboard/${response.data.user.roles.list_paginas[0].nombre}/1`)
+        router.push(`/dashboard`);
       }
     } catch (error: any) {
       console.log(error);
@@ -55,8 +55,8 @@ export const FormLogin = ({router}: {router: AppRouterInstance}) => {
     isSubmitting,
   } = useFormik({
     initialValues: {
-      email: "prueba@administrador.com",
-      password: "12345678",
+      email: "juancajas1905@gmail.com",
+      password: "password1306!",
     },
     validationSchema: SchemaLogin,
     onSubmit: ingresarLogin,
@@ -113,23 +113,10 @@ export const FormLogin = ({router}: {router: AppRouterInstance}) => {
       <div className="flex items-center justify-between mt-8 mb-4">
         <button
           type={loadLogin ? "button" : "submit"}
-          className="w-full bg-primario-main text-black-900 font-semibold py-2 px-4 rounded-md hover:bg-primario-500 focus:outline-none"
+          className="w-full bg-orange-700 text-white-main font-semibold py-2 px-4 rounded-md hover:bg-orange-800 focus:outline-none"
         >
           {loadLogin ? "Ingresando..." : "Iniciar sesión"}
         </button>
-      </div>
-
-      <div className="text-center">
-        <p className="text-sm text-gray-600">
-          Diseñado por{" "}
-          <a
-            href="htpps://logosperu.com.pe"
-            target="_blank"
-            className="text-secundario-main hover:text-secundario-600"
-          >
-            Logos Perú
-          </a>
-        </p>
       </div>
     </form>
   );

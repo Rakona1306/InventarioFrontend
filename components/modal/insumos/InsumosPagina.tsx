@@ -278,7 +278,7 @@ export default function InsumosPagina({ insumosData, nombreProducto, proveedores
       >
         <HeadTablePC
           titlesTable={ItemsInsumosTable}
-          className="mb-6 flex gap-5 xl:grid-cols-12 text-gray-400 border-b max-lg:hidden bg-gradient-to-b from-red-500 to-red-600 py-5 rounded-t-xl"
+          className="mb-6 flex gap-5 xl:grid-cols-12 text-gray-400 border-b max-lg:hidden bg-gradient-to-b from-orange-500 to-orange-600 py-5 rounded-t-xl"
         />
         <div className='w-full min-h-[45dvh] bg-white-main px-3'>
           <ListInsumos insumos={insumos} setInsumos={setInsumos} />

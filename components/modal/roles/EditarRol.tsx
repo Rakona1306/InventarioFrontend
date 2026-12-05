@@ -1,104 +1,88 @@
 "use client";
-import { RolInterface } from "@/interfaces/RolInterface";
+import { PermisoRol, RolDetalle, RolErrorResponse, RolInterface } from "@/interfaces/RolInterface";
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import { InputForm } from "../../form/InputForm";
-import { EditarRolSchema } from "@/schemas/RolSchemas";
-import { PaginasErrorInterface, PaginasInterface } from "@/interfaces/PaginasInterface";
+import { RolSchema } from "@/schemas/RolSchemas";
+import { PaginasInterface } from "@/interfaces/PaginasInterface";
 import { toTitleCase } from "../../../logic/parseToTitle";
 import { toast } from "sonner";
 import { AxiosError } from "axios";
 import { apiAuth } from "../../../fonts/helper/global";
-import { useAdmin } from "../../../context/AdminContext";
 import { useRouter } from "next/navigation";
 import Errores from "../../form/Errores";
 
-export default function EditarRoles({ rol, setRoles }: { rol: RolInterface, setRoles: React.Dispatch<React.SetStateAction<RolInterface[]>> }) {
+export default function EditarRoles({ rol }: { rol: RolInterface }) {
   const router = useRouter()
   const [paginas, setPaginas] = useState<PaginasInterface[]>([])
-  const [errores, setErrores] = useState<PaginasErrorInterface | null>(null);
-  const [id] = useState(rol.id);
-  const { closeModal } = useAdmin()
-  const Id_arrays: number[] = []
-  rol.list_paginas?.map((item) => {
-    Id_arrays.push(item.id)
-  })
-  const [selectedValues, setSelectedValues] = useState<number[]>(Id_arrays);
-  const { handleBlur, handleChange, handleSubmit, values } =
+  const [selectedValues, setSelectedValues] = useState<number[]>([]);
+  const [errores, setErrores] = useState<RolErrorResponse | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const { handleBlur, handleChange, handleSubmit, values, errors, touched } =
     useFormik({
       initialValues: {
-        name: rol.name,
+        nombre: rol.nombre,
       },
-      validationSchema: EditarRolSchema,
+      validationSchema: RolSchema,
       onSubmit: async (values) => {
-        const updatedRol = {
-          id: id,
-          nombres: values.name,
-          paginas: selectedValues
-        }
+        if (loading) return
+        setLoading(true)
+        setErrores(null)
         try {
-          // const response = await apiAuth.patch('/roles', updatedRol)
-          const response = await apiAuth.post(`/roles/${id}`, updatedRol)
-          if (response.status === 401) {
-            window.location.href = '/login'
-          }
-          if (response.status !== 200) {
-            throw new Error('error')
-          }
-          if (response.status === 200) {
-            toast.success('Rol Actualizado Correctamente')
-            setRoles(prevState => prevState.map((state) => state.id === response.data.roles.id ? response.data.roles : state))
-            closeModal()
-          }
+          await apiAuth.put(`/roles/${rol.id}`, {
+            nombre: values.nombre,
+            paginas: selectedValues,
+          })
+          toast.success('Rol actualizado correctamente')
+          window.location.reload()
         } catch (error) {
           if (error instanceof AxiosError) {
-            if (error.status === 401) {
-              window.location.href = '/login'
+            if (error.response?.status === 401) {
+              router.push('/login')
+              return
             }
             setErrores(error.response?.data)
+            toast.error(error.response?.data?.message || error.response?.data?.error || 'Hubo un error actualizando el rol')
+          } else {
+            toast.error('Hubo un error actualizando el rol')
           }
-          toast.error('Hubo un error actualizando el rol')
           console.log(error)
-          throw new Error('Error al actualizar el rol');
+        } finally {
+          setLoading(false)
         }
       },
     });
 
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const value = Number(event.target.value); // Convertir a número
+    const value = Number(event.target.value);
     const isChecked = event.target.checked;
-
     setSelectedValues((prev) =>
       isChecked ? [...prev, value] : prev.filter((item) => item !== value)
     );
   };
 
-  const getPaginas = async () => {
-    try {
-      const response = await apiAuth.get(`/paginas`)
-
-      if (response.status === 401) {
-        router.push('/login')
-      }
-      if (response.status !== 200) {
-        throw new Error('Error al obtener las paginas');
-      }
-      setPaginas(response.data)
-    } catch (error) {
-      if (error instanceof AxiosError) {
-        if (error.status === 401) {
-          router.push('/login')
-        }
-      }
-      toast.error('Hubo un error al recibir las paginas')
-      console.log(error);
-      throw new Error('Error al obtener las paginas');
-    }
-  }
-
+  // Catálogo de páginas + permisos actuales del rol (preseleccionados)
   useEffect(() => {
-    getPaginas()
-  }, [])
+    const cargar = async () => {
+      try {
+        const [paginasRes, rolRes] = await Promise.all([
+          apiAuth.get<{ data: PaginasInterface[] }>(`/paginas`, { params: { limite: 500 } }),
+          apiAuth.get<RolDetalle>(`/roles/${rol.id}`),
+        ])
+        setPaginas(paginasRes.data.data)
+        setSelectedValues(rolRes.data.permisos.map((p: PermisoRol) => p.id_pagina))
+      } catch (error) {
+        if (error instanceof AxiosError && error.response?.status === 401) {
+          router.push('/login')
+          return
+        }
+        toast.error('Hubo un error al cargar los datos del rol')
+        console.log(error)
+      }
+    }
+    cargar()
+  }, [rol.id, router])
 
   return (
     <form className="mx-auto p-6 " onSubmit={handleSubmit}>
@@ -106,16 +90,17 @@ export default function EditarRoles({ rol, setRoles }: { rol: RolInterface, setR
       <div className="w-full space-y-3">
         <div className="w-full">
           <InputForm
-            id="nombres"
+            id="nombre"
             label="Nombre del Rol"
-            name="name"
+            name="nombre"
             placeholder="Escribe el nuevo nombre del rol"
             type="text"
-            value={values.name}
+            value={values.nombre}
             onBlur={handleBlur}
             onChange={handleChange}
           />
-          <Errores errores={errores?.nombres} />
+          {touched.nombre && errors.nombre && <span className="text-red-500">* {errors.nombre}</span>}
+          <Errores errores={errores?.errors?.nombre} />
         </div>
         <div className="">
           <h1 className="text-sm">Elija a que secciones pertenece: </h1>
@@ -131,12 +116,13 @@ export default function EditarRoles({ rol, setRoles }: { rol: RolInterface, setR
               })
             }
           </section>
-          <Errores errores={errores?.paginas} />
+          <Errores errores={errores?.errors?.paginas} />
         </div>
       </div>
       <button
         type="submit"
-        className="w-full flex justify-center rounded-main mt-5 bg-secundario-main text-white-main py-2 px-5 transition-all duration-200 ease-out hover:bg-secundario-500"
+        disabled={loading}
+        className="w-full flex justify-center rounded-main mt-5 bg-secundario-main text-white-main py-2 px-5 transition-all duration-200 ease-out hover:bg-secundario-500 disabled:opacity-60"
       >
         Editar Rol
       </button>

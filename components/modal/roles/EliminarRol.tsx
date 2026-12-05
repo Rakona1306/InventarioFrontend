@@ -25,28 +25,21 @@ export default function EliminarRol(props: EliminarProps) {
     if (loading) return
     setLoading(true)
     try {
-      //const response = await apiAuth.delete(`/roles/${id}`)
-      const response = await apiAuth.post(`/deleteRoles/${props.id}`)
-      if (response.status === 401) {
-        router.push('/login')
-      }
-      if (response.status !== 200) {
-        throw new Error('error')
-      }
-      if (response.status === 200) {
-        toast.success('Rol Eliminado Correctamente')
-        window.location.reload()
-      }
+      await apiAuth.delete(`/roles/${props.id}`)
+      toast.success('Rol eliminado correctamente')
+      window.location.reload()
     }
     catch (error) {
       if (error instanceof AxiosError) {
-        if (error.status === 401) {
+        if (error.response?.status === 401) {
           router.push('/login')
+          return
         }
-        toast.error(error.response?.data.message || 'Hubo un error eliminando el rol')
+        toast.error(error.response?.data?.error || error.response?.data?.message || 'Hubo un error eliminando el rol')
+      } else {
+        toast.error('Hubo un error eliminando el rol')
       }
       console.log(error)
-      throw new Error('Error al eliminar el rol');
     } finally {
       setLoading(false)
     }

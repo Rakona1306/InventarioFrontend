@@ -1,18 +1,20 @@
+import { Permiso } from "./Permisos"
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface Me {
+  permisos: Permiso[]
+  usuario: Usuario
+}
+
+interface Usuario {
   id: number
-  names: string
-  last_names: string
-  age: number
-  tel: string
+  nombres: string
+  apellidos: string
+  edad: number
   dni: string
   email: string
-  email_verified_at: any
-  id_roles: number
-  id_estado: number
-  created_at: string
-  updated_at: string
-  roles: Roles
+  id_role: number
+  rol: string
 }
 
 export interface Roles {

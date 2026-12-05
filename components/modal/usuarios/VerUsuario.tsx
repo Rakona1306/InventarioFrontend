@@ -26,11 +26,11 @@ export function VerUsuario({ usuario }: { usuario: ListUserInterface }) {
       <section className="w-full flex gap-5 max-md:flex-wrap">
         <div className="max-md:w-full md:w-1/2 min-w-[20rem]">
           <p className="font-bold text-lg">Nombre:</p>
-          <p>{usuario.names}</p>
+          <p>{usuario.nombres}</p>
         </div>
         <div className="max-md:w-full md:w-1/2 min-w-[20rem]">
           <p className="font-bold text-lg">Apellidos:</p>
-          <p>{usuario.last_names}</p>
+          <p>{usuario.apellidos}</p>
         </div>
       </section>
       <section className="w-full flex gap-5 max-md:flex-wrap">
@@ -40,27 +40,23 @@ export function VerUsuario({ usuario }: { usuario: ListUserInterface }) {
         </div>
         <div className="max-md:w-full md:w-1/2 min-w-[20rem]">
           <p className="font-bold text-lg">Edad:</p>
-          <p>{usuario.age}</p>
+          <p>{usuario.edad}</p>
         </div>
       </section>
       <section className="w-full flex gap-5 max-md:flex-wrap">
         <div className="max-md:w-full md:w-1/2 min-w-[20rem]">
           <p className="font-bold text-lg">Celular:</p>
-          <p>{usuario.tel}</p>
+          <p>{usuario.telefono || '-'}</p>
         </div>
         <div className="max-md:w-full md:w-1/2 min-w-[20rem]">
           <p className="font-bold text-lg">Rol:</p>
-          <p>{usuario.roles?.name}</p>
+          <p>{usuario.rol}</p>
         </div>
       </section>
       <section className="w-full flex gap-5 max-md:flex-wrap">
         <div className="max-md:w-full md:w-1/2 min-w-[20rem]">
           <p className="font-bold text-lg">Email:</p>
           <p>{usuario.email}</p>
-        </div>
-        <div className="max-md:w-full md:w-1/2 min-w-[20rem]">
-          <p className="font-bold text-lg">Estado de la Cuenta:</p>
-          <p>{usuario.estado?.nombre}</p>
         </div>
       </section>
       <section className="w-full flex gap-5 max-md:flex-wrap">

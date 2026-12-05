@@ -2,14 +2,16 @@ import { config } from "@/config/config"
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-export async function getServerSideProps(url: string) {
+export async function getServerSideProps(url: string, method: string = "GET") {
   const cookieStore = await cookies(); 
-  const token = cookieStore.get("jwt_token")?.value;
+  const token = cookieStore.get("access_token")?.value;
   try {
     const res = await fetch(`${config.apiUrl}/${url}`, {
+      method: method,
       headers: {
         'Authorization': `Bearer ${token}`,
-        Cookie: `jwt_token=${token}`,
+        Cookie: `access_token=${token}`,
+        'Accept': 'application/json',
       },
       credentials: "include"
     });

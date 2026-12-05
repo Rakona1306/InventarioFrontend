@@ -8,19 +8,29 @@ import { toast } from "sonner";
 import { apiAuth } from "../../../fonts/helper/global";
 import { useAdmin } from "../../../context/AdminContext";
 import Errores from "../../form/Errores";
+import { useRouter } from "next/navigation";
+import * as Yup from "yup";
+import { CreateUserSchema } from "@/schemas/UsuarioSchema";
+import { mensajeError } from "../../crud/CrudPagina";
+
+// Igual que crear, pero la contraseña es opcional (si se llena se cambia vía PUT /usuarios/{id}/contrasenia)
+const EditUserSchema = CreateUserSchema.shape({
+  contrasenia: Yup.string().min(8, "Mínimo 8 caracteres"),
+})
 
 export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInterface, setUsuarios: React.Dispatch<React.SetStateAction<ListUserInterface[]>> }) => {
   const [id] = useState(usuario.id)
   const { closeModal } = useAdmin()
+  const router = useRouter()
   const [roles, setRoles] = useState<RolInterface[]>([])
   const [errores, setErrores] = useState<UserErrorInterface | null>(null)
 
   const getRoles = async () => {
     try {
-      const response = await apiAuth.get(`/getRoles`)
-
+      const response = await apiAuth.get(`/roles`)
+      
       if (response.status === 401) {
-        window.location.href = '/login'
+        router.push('/login')
       }
       if (response.status !== 200) {
         throw new Error('Error al obtener los roles');
@@ -29,7 +39,7 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
     } catch (error) {
       if (error instanceof AxiosError) {
         if (error.status === 401) {
-          window.location.href = '/login'
+          router.push('/login')
         }
       }
       toast.error('Hubo un error al recibir los roles')
@@ -52,58 +62,31 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
     initialValues: {
       nombres: "",
       apellidos: "",
-      celular: "",
+      telefono: "",
       email: "",
-      id_estado: 0,
-      id_roles: 0,
-      contrasena: "",
+      id_role: 0,
+      contrasenia: "",
       edad: 0,
       dni: "",
     },
+    validationSchema: EditUserSchema,
     onSubmit: async (values) => {
       if (loading) return
       setLoading(true)
+      setErrores(null)
       try {
-        const updatedUser = {
-          edad: values.edad,
-          dni: String(values.dni),
-          email: values.email,
-          id_estado: 1,
-          id_roles: values.id_roles,
-          apellidos: values.apellidos,
-          nombres: values.nombres,
-          contraseña: values.contrasena,
-          celular: values.celular,
-          id: id
-        }
-        // const response = await apiAuth.patch('/user', updatedUser)
-        const response = await apiAuth.post('/user', updatedUser)
-        if (response.status === 401) {
-          window.location.href = '/login'
-        }
-        if (response.status !== 200) {
-          throw new Error('error')
-        }
-        if (response.status === 200) {
-          setLoading(false)
-          toast.success('Usuario Actualizado Correctamente!')
-          setUsuarios(prevState => prevState.map((user: ListUserInterface) =>
-            user.id === updatedUser.id ? response.data.user : user
-          ))
-          closeModal()
-        }
-
-        return response.data
+        const { contrasenia, ...datos } = values
+        const response = await apiAuth.put(`/usuarios/${id}`, { ...datos, dni: String(datos.dni), edad: datos.edad || null })
+        if (contrasenia) await apiAuth.put(`/usuarios/${id}/contrasenia`, { password: contrasenia })
+        toast.success('Usuario Actualizado Correctamente!')
+        setUsuarios(prevState => prevState.map((user: ListUserInterface) =>
+          user.id === id ? response.data.usuario : user
+        ))
+        closeModal()
       } catch (error) {
-        if (error instanceof AxiosError) {
-          if (error.status === 401) {
-            window.location.href = '/login'
-          }
-          setErrores(error.response?.data)
-        }
+        if (error instanceof AxiosError) setErrores(error.response?.data?.errors ?? null)
         console.log(error)
-        toast.error('Hubo un error actualizando el usuario')
-        throw new Error('Error al actualizar el usuario')
+        toast.error(mensajeError(error, 'Hubo un error actualizando el usuario'))
       } finally {
         setLoading(false)
       }
@@ -122,15 +105,14 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
 
   useEffect(() => {
     setValues({
-      nombres: usuario.names,
-      apellidos: usuario.last_names,
-      celular: usuario.tel,
+      nombres: usuario.nombres,
+      apellidos: usuario.apellidos,
+      telefono: usuario.telefono || '',
       email: usuario.email,
-      id_estado: Number(usuario.id_estado),
-      id_roles: Number(usuario.id_roles),
+      id_role: Number(usuario.id_role) || 0,
       dni: usuario.dni,
-      edad: usuario.age,
-      contrasena: ''
+      edad: usuario.edad,
+      contrasenia: ''
     });
   }, [setValues, usuario]);
 
@@ -158,12 +140,13 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
               onChange={handleChange}
             />
             <Errores errores={errores?.nombres} />
+            {touched.nombres && errors.nombres && <span className="text-red-500">* {errors.nombres}</span>}
           </div>
           <div className="w-full lg:w-1/2">
             <InputForm
               id="apellidos"
               label="Apellidos"
-              name="Apellidos"
+              name="apellidos"
               placeholder="Escribe los apellidos"
               type="text"
               value={values.apellidos}
@@ -171,6 +154,7 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
               onChange={handleChange}
             />
             <Errores errores={errores?.apellidos} />
+            {touched.apellidos && errors.apellidos && <span className="text-red-500">* {errors.apellidos}</span>}
           </div>
         </div>
         <div className="w-full flex flex-col lg:flex-row gap-4">
@@ -178,14 +162,15 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
             <InputForm
               id="celular"
               label="Celular"
-              name="celular"
+              name="telefono"
               placeholder="Escribe el celular"
               type="text"
-              value={values.celular}
+              value={values.telefono}
               onBlur={handleBlur}
               onChange={handleChange}
             />
             <Errores errores={errores?.celular} />
+            {touched.telefono && errors.telefono && <span className="text-red-500">* {errors.telefono}</span>}
           </div>
           <div className="w-full lg:w-1/2 flex flex-col lg:flex-row gap-4">
             <div className="w-full lg:w-full">
@@ -200,6 +185,7 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
                 onChange={handleChange}
               />
               <Errores errores={errores?.edad} />
+            {touched.edad && errors.edad && <span className="text-red-500">* {errors.edad}</span>}
             </div>
           </div>
         </div>
@@ -216,19 +202,21 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
               onChange={handleChange}
             />
             <Errores errores={errores?.email} />
+            {touched.email && errors.email && <span className="text-red-500">* {errors.email}</span>}
           </div>
           <div className="w-full lg:w-1/2">
             <InputForm
               id="password"
-              label="Contraseña"
-              name="contrasena"
-              placeholder="Escribe la contraseña"
+              label="Nueva contraseña (opcional)"
+              name="contrasenia"
+              placeholder="Dejar vacío para no cambiarla"
               type="password"
-              value={values.contrasena}
+              value={values.contrasenia}
               onBlur={handleBlur}
               onChange={handleChange}
             />
             <Errores errores={errores?.contraseña} />
+            {touched.contrasenia && errors.contrasenia && <span className="text-red-500">* {errors.contrasenia}</span>}
           </div>
         </div>
 
@@ -242,16 +230,16 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
               </label>
               <select
                 id="rol"
-                name="id_roles"
+                name="id_role"
                 onChange={handleChange}
                 onBlur={handleBlur}
-                value={values.id_roles}
+                value={values.id_role}
                 className="mt-1 block w-full px-4 py-2.5 border-2 rounded-main shadow-sm focus:outline-none focus:border-secundario-300"
               >
                 {
                   roles?.map((rol: RolInterface) => {
                     return (
-                      <option value={rol.id} key={rol.id} > {rol.name} </option>
+                      <option value={rol.id} key={rol.id} > {rol.nombre} </option>
                     )
                   })
                 }
@@ -272,6 +260,7 @@ export const EditarUsuario = ({ usuario, setUsuarios }: { usuario: ListUserInter
               onChange={handleChange}
             />
             <Errores errores={errores?.dni} />
+            {touched.dni && errors.dni && <span className="text-red-500">* {errors.dni}</span>}
           </div>
         </div>
       </div>

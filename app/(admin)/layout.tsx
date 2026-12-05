@@ -26,9 +26,9 @@ export default async function AdminLayout({
       <div className={`${inter.className} antialiased`}>
         <AdminProvider>
           <Header me={me} />
-          <section className="w-full relative flex justify-between h-[calc(100dvh-80px)]">
+          <section className="w-full relative flex justify-between h-[calc(100dvh-80px)] print:h-auto">
             <SectionsRender me={me} />
-            <div className="w-full flex-1 lg:p-8 overflow-y-auto bg-gray-100">
+            <div className="w-full flex-1 lg:p-8 overflow-y-auto bg-gray-100 print:overflow-visible print:bg-white print:p-0">
               {children}
               <Footer />
             </div>

@@ -76,7 +76,7 @@ export default function ProveedorPagina({ proveedoresData }: { proveedoresData: 
       >
         <HeadTablePC
           titlesTable={ItemsProveedorTable}
-          className="mb-6 flex gap-5 xl:grid-cols-12 bg-gradient-to-b from-red-500 to-red-600 border-b py-5 max-lg:hidden rounded-t-xl"
+          className="mb-6 flex gap-5 xl:grid-cols-12 bg-gradient-to-b from-orange-500 to-orange-600 border-b py-5 max-lg:hidden rounded-t-xl"
         />
         <div className='w-full min-h-[45dvh] bg-white-main px-3'>
           <ListProveedores proveedores={proveedores} setProveedores={setProveedores} />

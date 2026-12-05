@@ -2,9 +2,7 @@
 
 import { TableTitle } from '@/interfaces/TableTitle';
 import React from 'react'
-import { parseToLocalTime } from '../../logic/parseToLocalTime';
 import { RolInterface } from '@/interfaces/RolInterface';
-import { Pagina } from '@/interfaces/MyInfoInterface';
 
 export default function RoleTable({ titlesTable, roles }: { titlesTable: TableTitle[], roles: RolInterface[] }) {
   return (
@@ -26,17 +24,9 @@ export default function RoleTable({ titlesTable, roles }: { titlesTable: TableTi
           roles.map((rol: RolInterface) => (
             <tr key={`row-${rol.id}`}>
               <td className='w-full text-center'>{rol.id}</td>
-              <td className='w-full text-center'>{rol.name}</td>
-              <td className='w-full text-center'>
-                [ {
-                  rol.list_paginas?.map((pagina: Pagina, index: number) => (
-                    <p key={`page-${pagina.id}`}>{pagina.nombre} { rol.list_paginas && rol.list_paginas.length - 1 !== index && ' | '}</p>
-                  ))
-                  
-                } ]
-              </td>
-              <td className='w-full text-center'>{parseToLocalTime(rol.created_at)}</td>
-              <td className='w-full text-center'>{parseToLocalTime(rol.updated_at)}</td>
+              <td className='w-full text-center'>{rol.nombre}</td>
+              <td className='w-full text-center'>{rol.total_usuarios ?? 0}</td>
+              <td className='w-full text-center'>{rol.total_permisos ?? 0}</td>
             </tr>
           ))
         }

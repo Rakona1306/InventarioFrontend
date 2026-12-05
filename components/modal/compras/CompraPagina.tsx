@@ -199,7 +199,7 @@ export default function CompraPagina({ comprasData, nombreProducto, nombreOrden,
       >
         <HeadTablePC
           titlesTable={ItemsInsumosTable}
-          className="mb-6 flex gap-5 xl:grid-cols-12 text-gray-400 border-b bg-gradient-to-b from-red-500 to-red-600 py-5 rounded-t-xl max-lg:hidden"
+          className="mb-6 flex gap-5 xl:grid-cols-12 text-gray-400 border-b bg-gradient-to-b from-orange-500 to-orange-600 py-5 rounded-t-xl max-lg:hidden"
           nededActions={false}
         />
         <div className='w-full min-h-[45dvh] bg-white-main px-3'>
