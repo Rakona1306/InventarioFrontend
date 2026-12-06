@@ -58,7 +58,7 @@ export default function BuscadorCategoria({ nombreInicial, onSelect }: {
         <input
           type="text"
           placeholder="Escribe una categoría"
-          className="px-2 py-2 border-2 rounded-s-lg border-black-800 text-sm w-full"
+          className="px-2 py-2 border-2 rounded-s-main border-black-main text-sm w-full"
           value={texto}
           onChange={(e) => { setTexto(e.target.value); setAbierto(true) }}
           onFocus={() => setAbierto(true)}
@@ -67,14 +67,14 @@ export default function BuscadorCategoria({ nombreInicial, onSelect }: {
         <button
           type="button"
           title="Quitar filtro de categoría"
-          className="px-3 border-2 border-s-0 rounded-e-lg bg-rojo_section border-black-800 flex justify-center items-center"
+          className="px-3 border-2 border-s-0 rounded-e-main bg-rojo_section border-black-main flex justify-center items-center"
           onClick={limpiar}
         >
           <FaTimes color="white" />
         </button>
       </div>
       {abierto && resultados.length > 0 && (
-        <ul className="absolute z-20 w-full mt-1 bg-white-main border-2 border-black-800 rounded-lg overflow-hidden shadow-lg">
+        <ul className="absolute z-20 w-full mt-1 bg-white-main border-2 border-black-main rounded-main overflow-hidden shadow-lg">
           {resultados.map((c) => (
             <li key={c.id}>
               <button

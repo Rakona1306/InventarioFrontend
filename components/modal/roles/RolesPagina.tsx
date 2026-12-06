@@ -1,9 +1,10 @@
 'use client'
 
+import { useState } from "react";
 import { RolesResponse, RolInterface } from "@/interfaces/RolInterface";
 import { motion } from "framer-motion";
-import { ButtonOpenModal } from "../../buttons/ButtonOpenModal";
 import AgregarRol from "./AgregarRol";
+import EditarRoles from "./EditarRol";
 import { Pagination, Stack } from "@mui/material";
 import { useRouter } from "next/navigation";
 import ListRoles from "./ListaRoles";
@@ -23,6 +24,8 @@ export default function RolesPagina({ rolesData }: { rolesData: RolesResponse })
   const router = useRouter()
   const roles: RolInterface[] = rolesData.roles || []
   const { handleExcel } = useExcel()
+  const [mostrarForm, setMostrarForm] = useState(false)
+  const [editando, setEditando] = useState<RolInterface | null>(null)
 
   function nextPage(event: React.ChangeEvent<unknown>, value: number) {
     router.push(`/dashboard/roles?page=${value}`)
@@ -50,16 +53,26 @@ export default function RolesPagina({ rolesData }: { rolesData: RolesResponse })
             Exportar
           </button>
           <RoleTable roles={roles} titlesTable={RoleTables} />
-          <ButtonOpenModal modal={<AgregarRol />} text="Agregar Rol" />
+          <button
+            type="button"
+            onClick={() => { setEditando(null); setMostrarForm((v) => !v) }}
+            className="cursor-pointer rounded-main bg-black-main text-white-main py-2 px-5 text-sm hover:bg-black-900 transition-all"
+          >
+            {mostrarForm ? 'Cancelar' : 'Agregar Rol'}
+          </button>
         </div>
       </div>
+
+      {mostrarForm && <AgregarRol onCancel={() => setMostrarForm(false)} />}
+      {editando && <EditarRoles rol={editando} onCancel={() => setEditando(null)} />}
+
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
         className="w-full space-y-4"
       >
-        <ListRoles roles={roles} />
+        <ListRoles roles={roles} onEditar={(r) => { setMostrarForm(false); setEditando(r) }} />
         <div className='w-full flex justify-center py-5'>
           <Stack spacing={2}>
             <Pagination count={rolesData.pagination.totalPages} page={rolesData.pagination.page} onChange={nextPage} />

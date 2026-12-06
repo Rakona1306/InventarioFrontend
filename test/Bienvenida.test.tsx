@@ -7,6 +7,6 @@ vi.mock('next/image', () => ({ default: (p: { alt: string }) => <img alt={p.alt}
 describe('Pantalla de bienvenida', () => {
   it('saluda sin exponer datos', () => {
     render(<BienvenidaPage />)
-    expect(screen.getByRole('heading', { name: '¡Bienvenido!' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '¡Bienvenido!' })).not.toBeNull()
   })
 })

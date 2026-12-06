@@ -11,7 +11,7 @@ export type Fila = Record<string, any>
 export interface Columna {
   label: string
   key?: string
-  // num/moneda se alinean a la derecha con cifras tabulares; fecha recorta la hora
+  // todas las columnas se alinean a la izquierda; num/moneda usan cifras tabulares, fecha recorta la hora
   tipo?: 'texto' | 'num' | 'moneda' | 'fecha' | 'siNo'
   render?: (f: Fila) => ReactNode
   href?: (f: Fila) => string | null | undefined   // enlaza la celda a la vista de detalle de la conexión
@@ -40,8 +40,6 @@ function valorCelda(c: Columna, f: Fila): ReactNode {
   if (c.tipo === 'siNo') return Number(v) ? 'Sí' : 'No'
   return String(v)
 }
-
-const derecha = (c: Columna) => c.tipo === 'num' || c.tipo === 'moneda'
 
 /** Valor formateado (y enlazado si la columna tiene href), para fichas fuera de la tabla. */
 export function Celda({ c, f }: { c: Columna; f: Fila }) {
@@ -80,7 +78,7 @@ export function Tabla({ columnas, filas, cargando = false, vacio = 'Sin registro
         <thead>
           <tr className="bg-gradient-to-b from-orange-500 to-orange-600 text-white-main">
             {columnas.map((c) => (
-              <th key={c.label} scope="col" className={`px-3 py-2 font-semibold whitespace-nowrap ${derecha(c) ? 'text-right' : 'text-left'}`}>{c.label}</th>
+              <th key={c.label} scope="col" className="px-3 py-2 font-semibold whitespace-nowrap text-left">{c.label}</th>
             ))}
             {conAcciones && <th scope="col" className="px-3 py-2 text-left print:hidden">Acciones</th>}
           </tr>
@@ -102,9 +100,9 @@ export function Tabla({ columnas, filas, cargando = false, vacio = 'Sin registro
             <tr><td colSpan={columnas.length + 1} className="px-3 py-8 text-center text-gray-500">{vacio}</td></tr>
           )}
           {filas.map((f, i) => (
-            <tr key={f.id ?? i} className={`${i % 2 === 0 ? 'bg-gray-200/60' : ''} hover:bg-orange-50 transition-colors`}>
+            <tr key={f.id ?? i} className={`${i % 2 === 0 ? 'bg-gray-200' : ''} hover:bg-orange-50 transition-colors`}>
               {columnas.map((c) => (
-                <td key={c.label} className={`px-3 py-2 ${derecha(c) ? 'text-right tabular-nums whitespace-nowrap' : ''} ${c.tipo === 'fecha' ? 'whitespace-nowrap' : ''}`}>
+                <td key={c.label} className="px-3 py-2 text-left">
                   <Celda c={c} f={f} />
                 </td>
               ))}

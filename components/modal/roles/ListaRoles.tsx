@@ -2,7 +2,6 @@ import { RolInterface } from "@/interfaces/RolInterface";
 import { FaKey } from "react-icons/fa6";
 import { useAdmin } from "../../../context/AdminContext";
 import EliminarRol from "./EliminarRol";
-import EditarRoles from "./EditarRol";
 import PermisosRol from "./PermisosRol";
 import { AccionIcono, Columna, rutas, Tabla } from "../../tabla/Tabla";
 
@@ -13,7 +12,7 @@ const columnas: Columna[] = [
   { label: 'Páginas', key: 'total_permisos', tipo: 'num' },
 ]
 
-export default function ListRoles({ roles }: { roles: RolInterface[] }) {
+export default function ListRoles({ roles, onEditar }: { roles: RolInterface[]; onEditar: (rol: RolInterface) => void }) {
   const { setModalContent, openModal } = useAdmin();
   const abrir = (c: React.ReactNode) => { setModalContent(c); openModal() }
 
@@ -25,7 +24,7 @@ export default function ListRoles({ roles }: { roles: RolInterface[] }) {
       verHref={(r) => rutas.rol(r.id)}
       acciones={(r) => (
         <>
-          <AccionIcono tipo="editar" onClick={() => abrir(<EditarRoles rol={r as RolInterface} />)} />
+          <AccionIcono tipo="editar" onClick={() => onEditar(r as RolInterface)} />
           <AccionIcono tipo="eliminar" onClick={() => abrir(<EliminarRol id={r.id} />)} />
           <button type="button" title="Permisos por acción" aria-label="Permisos por acción" className="text-orange-600"
             onClick={() => abrir(<PermisosRol rol={r as RolInterface} />)}>

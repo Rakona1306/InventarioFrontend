@@ -10,7 +10,7 @@ import { ProductoListItem } from "@/interfaces/ProductoInterface"
 import ListaProductos from "./ListaProductos"
 import BuscadorCategoria from "./BuscadorCategoria"
 import AgregarProducto from "./AgregarProducto"
-import { ButtonOpenModal } from "../../buttons/ButtonOpenModal"
+import { claseInput } from "../../crud/CrudPagina"
 
 const ordenOpciones = [
   { value: 'nombre', label: 'Nombre' },
@@ -38,6 +38,7 @@ export default function ProductosPagina({
 }) {
   const router = useRouter()
   const [nombreBusqueda, setNombreBusqueda] = useState(buscar || '')
+  const [mostrarForm, setMostrarForm] = useState(false)
 
   // Rearma la query y navega (re-ejecuta el fetch del server page). page vuelve a 1 al filtrar.
   const updateQuery = (cambios: Record<string, string>) => {
@@ -76,8 +77,16 @@ export default function ProductosPagina({
         >
           Productos
         </motion.h2>
-        <ButtonOpenModal modal={<AgregarProducto />} text="Agregar producto" />
+        <button
+          type="button"
+          onClick={() => setMostrarForm((v) => !v)}
+          className="rounded-main bg-black-main text-white-main py-2 px-5 text-sm hover:bg-black-900 transition-all"
+        >
+          {mostrarForm ? 'Cancelar' : 'Agregar producto'}
+        </button>
       </div>
+
+      {mostrarForm && <AgregarProducto onCancel={() => setMostrarForm(false)} />}
 
       <div className="w-full py-4 flex gap-3 justify-evenly flex-col xl:flex-row">
         <div className="w-full flex gap-3 md:flex-row flex-col">
@@ -122,7 +131,7 @@ export default function ProductosPagina({
             <label htmlFor="marca" className="group-hover:font-bold transition-all duration-300">Marca</label>
             <select
               name="marca" id="marca"
-              className="py-2 px-2 rounded-lg border-2 border-black-800"
+              className={claseInput}
               value={marca || ''}
               onChange={(e) => updateQuery({ marca: e.target.value, page: '1' })}
             >
@@ -142,7 +151,7 @@ export default function ProductosPagina({
             <label htmlFor="orden" className="group-hover:font-bold transition-all duration-300">Ordenar por</label>
             <select
               name="orden" id="orden"
-              className="py-2 px-2 rounded-lg border-2 border-black-800"
+              className={claseInput}
               value={orden || 'nombre'}
               onChange={(e) => updateQuery({ orden: e.target.value, page: '1' })}
             >
@@ -159,7 +168,7 @@ export default function ProductosPagina({
             <label htmlFor="direccion" className="group-hover:font-bold transition-all duration-300">Dirección</label>
             <select
               name="direccion" id="direccion"
-              className="py-2 px-2 rounded-lg border-2 border-black-800"
+              className={claseInput}
               value={direccion || 'asc'}
               onChange={(e) => updateQuery({ direccion: e.target.value, page: '1' })}
             >

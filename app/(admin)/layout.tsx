@@ -21,7 +21,7 @@ export default async function AdminLayout({
 }>) {
   try {
     const me: Me = await getServerSideProps(`me`)
-    console.log(me)
+    
     return (
       <div className={`${inter.className} antialiased`}>
         <AdminProvider>

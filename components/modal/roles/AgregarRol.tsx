@@ -12,8 +12,8 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Errores from "../../form/Errores";
 
-export default function AgregarRol() {
-  
+export default function AgregarRol({ onCancel }: { onCancel?: () => void }) {
+
   const [paginas, setPaginas] = useState<PaginasInterface[]>([])
 
   // logica para guardar los permisos
@@ -119,7 +119,7 @@ export default function AgregarRol() {
   }, [])
 
   return (
-    <form className="mx-auto p-6 " onSubmit={handleSubmit}>
+    <form className="mx-auto p-6 bg-white-main rounded-xl shadow" onSubmit={handleSubmit}>
       <h2 className="text-2xl font-semibold text-center mb-6">Agregar Nuevo Rol</h2>
       <div className="w-full space-y-3">
         <div className="w-full">
@@ -153,12 +153,17 @@ export default function AgregarRol() {
           <Errores errores={errores?.errors?.paginas} />
         </div>
       </div>
-      <button
-        type="submit"
-        className="w-fit mx-auto flex justify-center rounded-main mt-5 bg-secundario-main text-white-main py-2 px-5 transition-all duration-200 ease-out hover:bg-secundario-500"
-      >
-        Ingresar Nuevo Rol
-      </button>
+      <div className="flex gap-3 justify-center mt-5">
+        {onCancel && (
+          <button type="button" onClick={onCancel} className="px-5 py-2 rounded-main bg-gray-300 hover:bg-gray-400 transition-colors">Cancelar</button>
+        )}
+        <button
+          type="submit"
+          className="flex justify-center rounded-main bg-secundario-main text-white-main py-2 px-5 transition-all duration-200 ease-out hover:bg-secundario-500"
+        >
+          Ingresar Nuevo Rol
+        </button>
+      </div>
     </form>
   );
 }

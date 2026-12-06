@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { apiAuth } from "../../../fonts/helper/global"
-import { useAdmin } from "../../../context/AdminContext"
 import { Campo, FormularioRecurso } from "../../crud/CrudPagina"
 import { sel } from "../../crud/recursos"
 import { ProductoCrearSchema } from "@/schemas/RecursosSchemas"
@@ -26,24 +25,24 @@ const camposPrimeraVariante: Campo[] = [
   { name: 'precio_venta', label: 'Precio venta', type: 'number', step: 0.01 },
 ]
 
-export default function AgregarProducto() {
+export default function AgregarProducto({ onCancel }: { onCancel?: () => void }) {
   const router = useRouter()
-  const { closeModal } = useAdmin()
 
   return (
-    <div className="p-2 space-y-4">
+    <div className="p-2 space-y-4 bg-white-main rounded-xl shadow">
       <h2 className="text-2xl font-semibold text-center">Agregar producto</h2>
       <FormularioRecurso
         campos={[...camposProducto, ...camposPrimeraVariante]}
         schema={ProductoCrearSchema}
         inicial={{ requiere_vencimiento: 0 }}
         textoBoton="Crear producto"
+        onCancel={onCancel}
         onSubmit={async (v) => {
           const { codigo_sku, precio_compra, precio_venta, ...cabecera } = v
           const payload = { ...cabecera, variantes: [{ codigo_sku, precio_compra, precio_venta, activo: 1 }] } as ProductoCrearPayload
           const { data } = await apiAuth.post<ProductoDetalleResponse>('/productos', payload)
           toast.success('Producto creado')
-          closeModal()
+          onCancel?.()
           router.push(`/dashboard/productos/${data.producto.id}`)
         }}
       />

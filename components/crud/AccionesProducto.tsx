@@ -7,7 +7,7 @@ import { toast } from "sonner"
 import { FaBoxOpen, FaTags, FaToggleOff, FaToggleOn, FaWarehouse } from "react-icons/fa6"
 import { apiAuth } from "../../fonts/helper/global"
 import { useAdmin } from "../../context/AdminContext"
-import { CrudPagina, Fila, mensajeError } from "./CrudPagina"
+import { claseInput, CrudPagina, Fila, mensajeError } from "./CrudPagina"
 import { presentaciones } from "./recursos"
 import { AtributoValor, LoteDetalle, VarianteDetalle } from "@/interfaces/Api"
 
@@ -91,7 +91,7 @@ function AtributosVariante({ idVariante, alGuardar }: { idVariante: number; alGu
           <div key={id}>
             <label htmlFor={`atr-${id}`} className="block text-sm">{vals[0].atributo}</label>
             <select id={`atr-${id}`} name={id} value={formik.values[id] ?? ''} onChange={formik.handleChange}
-              className="mt-1 block w-full px-4 py-2 border-2 rounded-main">
+              className={claseInput}>
               <option value="">Sin valor</option>
               {vals.map((v) => <option key={v.id} value={v.id}>{v.valor}</option>)}
             </select>

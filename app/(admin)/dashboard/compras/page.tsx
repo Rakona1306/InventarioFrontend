@@ -13,8 +13,6 @@ export default async function ComprasPage ({
   const { orden, nombre, fecha } = await searchParams
   const data: ComprasResponse = await getServerSideProps(`compras/10/${page}/${nombre ? `${nombre}` : 'todos'}/${orden ? `${orden}` : 'desc'}/${fecha ? `${fecha}` : 'todos'}`)
 
-  console.log(data)
-
   return (
     <>
       <CompraPagina comprasData={data} nombreOrden={orden} nombreProducto={nombre} nombreFecha={fecha} />

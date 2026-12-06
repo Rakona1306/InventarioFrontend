@@ -28,16 +28,14 @@ export const FormLogin = ({router}: {router: AppRouterInstance}) => {
         }
       );
 
-      console.log(response);
-
       if (response.status === 200) {
         localStorage.setItem("token", response.data.access_token);
-        toast.success(response.data.message);
+        toast.success('Bienvenido al sistema');
         setLoadLogin(true);
         router.push(`/dashboard`);
       }
     } catch (error: any) {
-      console.log(error);
+      console.error(error);
       setLoadLogin(false);
       toast.error(error.response?.data?.message || "An error occurred");
     } finally {

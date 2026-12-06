@@ -14,6 +14,7 @@ import { RiFileExcel2Fill } from 'react-icons/ri';
 import UsuarioTable from '../../tables/UsuarioTable';
 import useExcel from '../../../hooks/useExcel';
 import { Usuario } from '@/interfaces/Usuario';
+import { claseInput } from '../../crud/CrudPagina';
 
 const RolesTable: TableTitle[] = [
   { nombre: "ID Usuario", className: "lg:col-span-1" },
@@ -95,7 +96,7 @@ export default function UsuariosPagina({ usuariosData, roles, buscar, idRole }: 
         <select
           value={idRole || ''}
           onChange={(e) => updateFiltro({ id_role: e.target.value })}
-          className="py-2 px-2 rounded-lg border-2 border-black-800 w-full md:w-64"
+          className={`${claseInput} md:w-64`}
         >
           <option value="">Todos los roles</option>
           {roles?.map((r) => <option key={r.id} value={r.id}>{r.nombre}</option>)}

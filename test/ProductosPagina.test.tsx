@@ -8,10 +8,14 @@ vi.mock('next/navigation', () => ({
   usePathname: () => '/dashboard/productos',
 }))
 // Hijos pesados aislados: cada uno tiene su propio test.
-vi.mock('../components/modal/productos/AgregarProducto', () => ({ default: () => null }))
+vi.mock('../components/modal/productos/AgregarProducto', () => ({ default: ({ onCancel }: { onCancel?: () => void }) => (
+  <div>
+    <span>form-agregar-producto</span>
+    <button type="button" onClick={onCancel}>cerrar-form</button>
+  </div>
+) }))
 vi.mock('../components/modal/productos/BuscadorCategoria', () => ({ default: () => null }))
 vi.mock('../components/modal/productos/ListaProductos', () => ({ default: () => null }))
-vi.mock('../components/buttons/ButtonOpenModal', () => ({ ButtonOpenModal: () => null }))
 
 const props = {
   productos: [], totalPages: 3, currentPage: 1, categorias: [],
@@ -45,5 +49,16 @@ describe('ProductosPagina', () => {
     // Pagination (MUI): ir a la página 2.
     fireEvent.click(screen.getByLabelText('Go to page 2'))
     expect(push).toHaveBeenCalledWith('/dashboard/productos?orden=precio&direccion=desc&page=2')
+  })
+
+  it('el formulario de alta se muestra arriba, sin modal, al presionar Agregar producto', () => {
+    render(<ProductosPagina {...props} />)
+    expect(screen.queryByText('form-agregar-producto')).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByText('Agregar producto'))
+    expect(screen.getByText('form-agregar-producto')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByText('cerrar-form'))
+    expect(screen.queryByText('form-agregar-producto')).not.toBeInTheDocument()
   })
 })

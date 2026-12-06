@@ -60,7 +60,8 @@ export const mensajeError = (error: unknown, porDefecto = 'Ocurrió un error') =
   return porDefecto
 }
 
-const claseInput = "mt-1 block w-full px-4 py-2 border-2 rounded-main shadow-sm focus:outline-none focus:border-secundario-300"
+// Estilo único de inputs/selects: también lo usan los filtros y selects fuera de CrudPagina (productos, usuarios).
+export const claseInput = "mt-1 block w-full px-4 py-2 border-2 rounded-main shadow-sm focus:outline-none focus:border-secundario-300"
 
 function useOpciones(campo: Campo, values: Fila) {
   const [opciones, setOpciones] = useState<Fila[]>([])

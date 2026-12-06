@@ -79,7 +79,7 @@ export const AgregarCompra = () => {
           setErorres(error.response?.data)
         }
         toast.error('Hubo un error añadiendo la compra')
-        console.log(error)
+        console.error(error)
         throw new Error('Error al crear la compra')
       } finally {
         setLoading(false)
