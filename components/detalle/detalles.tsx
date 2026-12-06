@@ -11,7 +11,7 @@ const fecha = (label: string, key: string) => col(label, key, { tipo: 'fecha' })
 const siNo = (label: string, key: string) => col(label, key, { tipo: 'siNo' })
 
 const permisos: Columna[] = [
-  col('Página', 'pagina', { href: (f) => rutas.pagina(f.id_pagina) }), col('Ruta', 'ruta'),
+  col('Página', 'pagina'), col('Ruta', 'ruta'),
   siNo('Ver', 'puede_ver'), siNo('Crear', 'puede_crear'), siNo('Editar', 'puede_editar'), siNo('Eliminar', 'puede_eliminar'),
 ]
 const productoCols: Columna[] = [

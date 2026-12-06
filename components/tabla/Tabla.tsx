@@ -86,8 +86,20 @@ export function Tabla({ columnas, filas, cargando = false, vacio = 'Sin registro
           </tr>
         </thead>
         <tbody>
-          {filas.length === 0 && (
-            <tr><td colSpan={columnas.length + 1} className="px-3 py-8 text-center text-gray-500">{cargando ? 'Cargando...' : vacio}</td></tr>
+          {cargando && filas.length === 0 && (
+            Array.from({ length: 6 }).map((_, i) => (
+              <tr key={`skeleton-${i}`} className={i % 2 === 0 ? 'bg-gray-200/60' : ''}>
+                {columnas.map((c) => (
+                  <td key={c.label} className="px-3 py-3">
+                    <div className="h-4 rounded bg-gray-300 animate-pulse" />
+                  </td>
+                ))}
+                {conAcciones && <td className="px-3 py-3 print:hidden"><div className="h-4 w-12 rounded bg-gray-300 animate-pulse" /></td>}
+              </tr>
+            ))
+          )}
+          {!cargando && filas.length === 0 && (
+            <tr><td colSpan={columnas.length + 1} className="px-3 py-8 text-center text-gray-500">{vacio}</td></tr>
           )}
           {filas.map((f, i) => (
             <tr key={f.id ?? i} className={`${i % 2 === 0 ? 'bg-gray-200/60' : ''} hover:bg-orange-50 transition-colors`}>

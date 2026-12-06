@@ -23,6 +23,7 @@ export const sel = {
   almacen: (): Campo => ({ name: 'id_almacen', label: 'Almacén', type: 'select', opciones: { url: '/almacenes', label: (r) => r.nombre } }),
   producto: (): Campo => ({ name: 'id_producto', label: 'Producto', type: 'select', opciones: { url: '/productos', label: (r) => r.nombre } }),
   proveedor: (): Campo => ({ name: 'id_proveedor', label: 'Proveedor', type: 'select', opciones: { url: '/proveedores', label: (r) => r.nombre } }),
+  activo: (): Campo => ({ name: 'activo', label: 'Estado', type: 'select', fijas: [{ value: '', label: 'Todos' }, { value: '1', label: 'Activos' }, { value: '0', label: 'Inactivos' }] }),
 }
 
 // ---- Organización ----
@@ -35,6 +36,7 @@ export const paginas: RecursoConfig = {
 // ---- Catálogos ----
 export const categorias: RecursoConfig = {
   titulo: 'Categorías', listUrl: '/categorias', url: '/categorias', schema: CategoriaSchema, verHref: (f) => rutas.categoria(f.id),
+  filtros: [sel.activo()],
   columnas: [
     col('Nombre', 'nombre', { href: (f) => rutas.categoria(f.id) }), col('Descripción', 'descripcion'),
     col('Padre', 'categoria_padre', { href: (f) => rutas.categoria(f.id_categoria_padre) }),
@@ -78,6 +80,7 @@ export const proveedores: RecursoConfig = {
   titulo: 'Proveedores', listUrl: '/proveedores', url: '/proveedores', schema: ProveedorSchema, verHref: (f) => rutas.proveedor(f.id),
   // El listado no trae la dirección
   cargarFila: async (f) => (await apiAuth.get(`/proveedores/${f.id}`)).data,
+  filtros: [sel.activo()],
   columnas: [
     col('Nombre', 'nombre', { href: (f) => rutas.proveedor(f.id) }), col('RUC', 'ruc'), col('Razón social', 'razon_social'),
     col('Teléfono', 'telefono'), col('Email', 'email'), col('Contacto', 'contacto_nombre'), num('Productos', 'total_productos'), activo,
@@ -92,6 +95,7 @@ export const proveedores: RecursoConfig = {
 
 export const almacenes: RecursoConfig = {
   titulo: 'Almacenes', listUrl: '/almacenes', url: '/almacenes', schema: AlmacenSchema, verHref: (f) => rutas.almacen(f.id),
+  filtros: [sel.activo()],
   columnas: [
     col('Nombre', 'nombre', { href: (f) => rutas.almacen(f.id) }), col('Dirección', 'direccion'),
     col('Responsable', 'responsable', { href: (f) => rutas.usuario(f.id_responsable) }), num('Ubicaciones', 'total_ubicaciones'), activo,

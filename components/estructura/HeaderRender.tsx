@@ -20,7 +20,6 @@ const GRUPOS: { label: string; icon: ReactNode; enlaces: Enlace[] }[] = [
   { label: 'Organización', icon: <FaUsersGear />, enlaces: [
     { pagina: 'USUARIOS', href: '/dashboard/usuarios', label: 'Usuarios', icon: <FaUsers /> },
     { pagina: 'ROLES', href: '/dashboard/roles', label: 'Roles', icon: <BsAwardFill /> },
-    { pagina: 'PAGINAS', href: '/dashboard/paginas', label: 'Páginas', icon: <FaFileLines /> },
   ] },
   { label: 'Inventario', icon: <FaBoxesStacked />, enlaces: [
     { pagina: 'PRODUCTOS', href: '/dashboard/productos', label: 'Productos', icon: <GiFruitBowl /> },
@@ -44,7 +43,7 @@ const GRUPOS: { label: string; icon: ReactNode; enlaces: Enlace[] }[] = [
   ] },
 ]
 
-function MenuGroup({ label, icon, enlaces }: { label: string; icon: ReactNode; enlaces: Enlace[] }) {
+function MenuGroup({ label, icon, enlaces, onNavigate }: { label: string; icon: ReactNode; enlaces: Enlace[]; onNavigate?: () => void }) {
   const pathname = usePathname()
   const esActivo = (href: string) => pathname === href || (href !== '/dashboard/reportes' && pathname.startsWith(`${href}/`))
   const activo = enlaces.some((e) => esActivo(e.href))
@@ -70,6 +69,7 @@ function MenuGroup({ label, icon, enlaces }: { label: string; icon: ReactNode; e
             <li key={e.href} className="group">
               <Link
                 href={e.href}
+                onClick={onNavigate}
                 className={`w-full flex items-center gap-3 group-hover:gap-5 px-12 py-4 transition-all duration-500 ${esActivo(e.href) ? 'bg-gray-100 text-black-900' : 'bg-transparent'}`}
               >
                 <span className={`text-2xl ${esActivo(e.href) ? 'text-red-600' : ''}`}>{e.icon}</span>
@@ -117,18 +117,22 @@ export function SectionsRender({ me }: { me: Me }) {
   return (
     <>
       <button
-        title="Abrir menú"
+        title={openMenu ? 'Cerrar menú' : 'Abrir menú'}
         type="button"
-        className="absolute p-1 bg-slate-900 z-50 top-0 -right-12 lg:hidden print:hidden"
+        className="fixed p-1 bg-slate-900 z-50 top-2 left-2 lg:hidden print:hidden"
         onClick={handlerMenu}
       >
         <HiMenu size={40} color="white" />
       </button>
-      <div className={`print:hidden w-[280px] flex flex-col bg-menu h-full lg:relative lg:top-0 fixed top-20 ${openMenu ? '-left-[280px]' : 'left-0'} transition-all duration-600 overflow-y-auto`}>
+      {openMenu && (
+        <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={handlerMenu} />
+      )}
+      <div className={`print:hidden w-[280px] flex flex-col bg-menu h-full fixed top-0 left-0 z-40 lg:z-auto lg:static transition-transform duration-500 ${openMenu ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 overflow-y-auto`}>
         <ul className="mt-5 mb-5 text-white-main">
           <li>
             <Link
               href="/dashboard"
+              onClick={handlerMenu}
               className={`w-full flex items-center gap-3 px-8 py-4 transition-colors duration-300 hover:bg-white/5 ${pathname === '/dashboard' ? 'text-orange-400' : 'text-white-main'}`}
             >
               <span className="text-2xl"><FaHouse /></span>
@@ -140,7 +144,7 @@ export function SectionsRender({ me }: { me: Me }) {
               .map((grupo) => ({ ...grupo, enlaces: grupo.enlaces.filter((e) => permitidas.includes(e.pagina)) }))
               .filter((grupo) => grupo.enlaces.length > 0)
               .map((grupo) => (
-                <MenuGroup key={grupo.label} label={grupo.label} icon={grupo.icon} enlaces={grupo.enlaces} />
+                <MenuGroup key={grupo.label} label={grupo.label} icon={grupo.icon} enlaces={grupo.enlaces} onNavigate={handlerMenu} />
               ))
           }
         </ul>

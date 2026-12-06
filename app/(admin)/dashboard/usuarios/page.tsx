@@ -26,12 +26,12 @@ export default async function UsuariosPage({ searchParams }: Props) {
   
   // 3. Llamamos a tu función de datos
   const data: UsersResponse = await getServerSideProps(`usuarios?${getParams.toString()}`)
-
-  console.log('data', data)
+  const rolesData = await getServerSideProps(`roles`)
+  const roles: { id: number, nombre: string }[] = Array.isArray(rolesData) ? rolesData : (rolesData?.roles || [])
 
   return (
     <>
-      <UsuariosPagina usuariosData={data} />
+      <UsuariosPagina usuariosData={data} roles={roles} buscar={buscar} idRole={id_role} />
     </>
   )
 }

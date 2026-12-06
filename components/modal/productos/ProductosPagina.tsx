@@ -23,14 +23,16 @@ const ordenOpciones = [
 ]
 
 export default function ProductosPagina({
-  productos, totalPages, currentPage, categorias, buscar, categoria, orden, direccion
+  productos, totalPages, currentPage, categorias, marcas, buscar, categoria, marca, orden, direccion
 }: {
   productos: ProductoListItem[]
   totalPages: number
   currentPage: number
   categorias: CategoriaInterface[]
+  marcas: { id: number, nombre: string }[]
   buscar?: string
   categoria?: string
+  marca?: string
   orden?: string
   direccion?: string
 }) {
@@ -43,6 +45,7 @@ export default function ProductosPagina({
     const estado = {
       buscar: nombreBusqueda,
       categoria: categoria || '',
+      marca: marca || '',
       orden: orden || '',
       direccion: direccion || '',
       page: String(currentPage),
@@ -50,6 +53,7 @@ export default function ProductosPagina({
     }
     if (estado.buscar) params.set('buscar', estado.buscar)
     if (estado.categoria) params.set('categoria', estado.categoria)
+    if (estado.marca) params.set('marca', estado.marca)
     if (estado.orden) params.set('orden', estado.orden)
     if (estado.direccion) params.set('direccion', estado.direccion)
     if (estado.page && estado.page !== '1') params.set('page', estado.page)
@@ -109,6 +113,24 @@ export default function ProductosPagina({
               nombreInicial={categorias?.find((c) => String(c.id) === categoria)?.nombre}
               onSelect={(id) => updateQuery({ categoria: id, page: '1' })}
             />
+          </motion.section>
+
+          <motion.section
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}
+            className="w-full flex flex-col gap-2 group"
+          >
+            <label htmlFor="marca" className="group-hover:font-bold transition-all duration-300">Marca</label>
+            <select
+              name="marca" id="marca"
+              className="py-2 px-2 rounded-lg border-2 border-black-800"
+              value={marca || ''}
+              onChange={(e) => updateQuery({ marca: e.target.value, page: '1' })}
+            >
+              <option value="">Todas</option>
+              {marcas?.map((m) => (
+                <option key={m.id} value={m.id}>{m.nombre}</option>
+              ))}
+            </select>
           </motion.section>
         </div>
 
